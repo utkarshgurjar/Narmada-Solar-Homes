@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{admin/fragments :: adminHead('Gallery')}"></head>
+<body>
+<header th:replace="~{admin/fragments :: adminNav('gallery')}"></header>
+
+<main class="container section">
+    <h1 style="font-size:1.8rem;">Manage Gallery Photos</h1>
+    <div th:if="${savedMsg}" class="alert alert-info" th:text="${savedMsg}">Saved</div>
+
+    <form th:action="@{/admin/gallery}" method="post" class="card" style="margin-bottom:1.5rem;">
+        <h2 style="font-size:1.2rem;">Add Gallery Item</h2>
+        <div class="grid-3">
+            <div class="form-group"><label class="form-label">Title (EN)</label><input name="titleEn" class="form-control" required></div>
+            <div class="form-group"><label class="form-label">Title (HI)</label><input name="titleHi" class="form-control" required></div>
+            <div class="form-group"><label class="form-label">District</label><input name="locationDistrict" class="form-control" required></div>
+            <div class="form-group"><label class="form-label">Caption (EN)</label><input name="captionEn" class="form-control" required></div>
+            <div class="form-group"><label class="form-label">Caption (HI)</label><input name="captionHi" class="form-control" required></div>
+            <div class="form-group"><label class="form-label">System Size (kW, optional)</label><input name="systemKw" type="number" class="form-control"></div>
+            <div class="form-group"><label class="form-label">Image URL / Path</label><input name="imageUrl" class="form-control" placeholder="/images/gallery-rcc.svg" required></div>
+            <div class="form-group"><label class="form-label">Display Order</label><input name="displayOrder" type="number" class="form-control" value="10"></div>
+        </div>
+        <input type="hidden" name="active" value="true">
+        <button type="submit" class="btn btn-sun btn-sm">Add Gallery Item</button>
+    </form>
+
+    <div style="display:grid; gap:1rem;">
+        <div th:each="item : ${items}" class="card">
+            <form th:action="@{/admin/gallery}" method="post">
+                <input type="hidden" name="id" th:value="${item.id}">
+                <div class="grid-3">
+                    <div class="form-group"><label class="form-label">Title (EN)</label><input name="titleEn" class="form-control" th:value="${item.titleEn}" required></div>
+                    <div class="form-group"><label class="form-label">Title (HI)</label><input name="titleHi" class="form-control" th:value="${item.titleHi}" required></div>
+                    <div class="form-group"><label class="form-label">District</label><input name="locationDistrict" class="form-control" th:value="${item.locationDistrict}" required></div>
+                    <div class="form-group"><label class="form-label">Caption (EN)</label><input name="captionEn" class="form-control" th:value="${item.captionEn}" required></div>
+                    <div class="form-group"><label class="form-label">Caption (HI)</label><input name="captionHi" class="form-control" th:value="${item.captionHi}" required></div>
+                    <div class="form-group"><label class="form-label">System Size (kW)</label><input name="systemKw" type="number" class="form-control" th:value="${item.systemKw}"></div>
+                    <div class="form-group"><label class="form-label">Image URL</label><input name="imageUrl" class="form-control" th:value="${item.imageUrl}" required></div>
+                    <div class="form-group"><label class="form-label">Order</label><input name="displayOrder" type="number" class="form-control" th:value="${item.displayOrder}"></div>
+                </div>
+                <div style="display:flex; gap:0.75rem; align-items:center;">
+                    <label style="display:flex; gap:0.35rem; align-items:center;">
+                        <input type="checkbox" name="active" value="true" th:checked="${item.active}"> Active
+                    </label>
+                    <button type="submit" class="btn btn-teal btn-sm">Update</button>
+                </div>
+            </form>
+            <form th:action="@{/admin/gallery/{id}/delete(id=${item.id})}" method="post" style="margin-top:0.5rem;">
+                <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--danger);">Delete</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{admin/fragments :: adminHead('Enquiry Detail')}"></head>
+<body>
+<header th:replace="~{admin/fragments :: adminNav('enquiries')}"></header>
+
+<main class="container section">
+    <div style="margin-bottom:1rem;">
+        <a th:href="@{/admin/enquiries}" class="btn btn-ghost btn-sm">← Back to Enquiries</a>
+    </div>
+
+    <div th:if="${savedMsg}" class="alert alert-info" th:text="${savedMsg}">Saved</div>
+
+    <div class="grid-2">
+        <div class="card">
+            <span class="badge" th:text="${enquiry.referenceNumber}">NSH-1</span>
+            <h1 style="font-size:1.6rem; margin-top:0.6rem;" th:text="${enquiry.customerName}">Customer</h1>
+            <p style="color:var(--text-muted);">
+                <strong>Mobile:</strong> <span th:text="${enquiry.mobile}"></span><br>
+                <strong>Location:</strong> <span th:text="${enquiry.cityOrVillage + ', ' + enquiry.district + ' - ' + enquiry.pincode}"></span><br>
+                <strong>Monthly Bill:</strong> <span th:text="${enquiry.monthlyBillInr != null ? '₹' + enquiry.monthlyBillInr : 'Not shared'}"></span><br>
+                <strong>Roof Type:</strong> <span th:text="${enquiry.roofType}"></span><br>
+                <strong>Preferred Visit Date:</strong> <span th:text="${enquiry.preferredVisitDate != null ? enquiry.preferredVisitDate : 'Flexible'}"></span><br>
+                <strong>Submitted:</strong> <span th:text="${enquiry.createdAt}"></span>
+            </p>
+            <div th:if="${enquiry.message != null and !enquiry.message.isBlank()}" class="alert alert-info">
+                <strong>Customer Message:</strong><br>
+                <span th:text="${enquiry.message}"></span>
+            </div>
+        </div>
+
+        <form th:action="@{/admin/enquiries/{id}(id=${enquiry.id})}" method="post" class="card">
+            <h2 style="font-size:1.3rem;">Update Stage &amp; Visit Schedule</h2>
+
+            <div class="form-group">
+                <label for="status" class="form-label">Status Stage</label>
+                <select id="status" name="status" class="form-control">
+                    <option th:each="st : ${statuses}" th:value="${st.name()}" th:text="${st.labelEn}"
+                            th:selected="${enquiry.status == st}"></option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="scheduledVisitDate" class="form-label">Scheduled Site Visit Date</label>
+                <input id="scheduledVisitDate" name="scheduledVisitDate" type="date" class="form-control"
+                       th:value="${enquiry.scheduledVisitDate}">
+            </div>
+
+            <div class="form-group">
+                <label for="adminNotes" class="form-label">Internal Team Notes</label>
+                <textarea id="adminNotes" name="adminNotes" rows="4" class="form-control"
+                          th:text="${enquiry.adminNotes}"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-sun" style="width:100%;">Save Update</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

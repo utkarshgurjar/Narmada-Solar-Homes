@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{admin/fragments :: adminHead('Enquiries')}"></head>
+<body>
+<header th:replace="~{admin/fragments :: adminNav('enquiries')}"></header>
+
+<main class="container section">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+        <div>
+            <h1 style="margin-bottom:0.2rem; font-size:1.8rem;">Customer Enquiries</h1>
+            <p style="margin:0; color:var(--text-soft);">Search, filter, update stage/visit date, or export CSV.</p>
+        </div>
+        <a th:href="@{/admin/enquiries/export(status=${selectedStatus}, district=${selectedDistrict}, search=${searchQuery})}"
+           class="btn btn-teal btn-sm">Export CSV</a>
+    </div>
+
+    <form th:action="@{/admin/enquiries}" method="get" class="card" style="margin-bottom:1.25rem;">
+        <div class="grid-3">
+            <div class="form-group" style="margin-bottom:0;">
+                <label for="search" class="form-label">Search (Ref, Name, Mobile, City)</label>
+                <input id="search" name="search" type="text" class="form-control" th:value="${searchQuery}" placeholder="e.g. NSH- or 98260">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label for="status" class="form-label">Stage</label>
+                <select id="status" name="status" class="form-control">
+                    <option value="">All Stages</option>
+                    <option th:each="st : ${statuses}" th:value="${st.name()}" th:text="${st.labelEn}"
+                            th:selected="${selectedStatus == st}"></option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label for="district" class="form-label">District</label>
+                <select id="district" name="district" class="form-control">
+                    <option value="">All Districts</option>
+                    <option th:each="d : ${districts}" th:value="${d}" th:text="${d}"
+                            th:selected="${selectedDistrict == d}"></option>
+                </select>
+            </div>
+        </div>
+        <div style="margin-top:0.9rem; display:flex; gap:0.65rem;">
+            <button type="submit" class="btn btn-sun btn-sm">Apply Filters</button>
+            <a th:href="@{/admin/enquiries}" class="btn btn-ghost btn-sm">Reset</a>
+        </div>
+    </form>
+
+    <div class="card" style="overflow-x:auto;">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Customer</th>
+                <th>Location</th>
+                <th>Bill / Roof</th>
+                <th>Visit Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${enquiries.isEmpty()}">
+                <td colspan="7" style="text-align:center; color:var(--text-soft); padding:1.5rem;">No enquiries found matching current filters.</td>
+            </tr>
+            <tr th:each="e : ${enquiries}">
+                <td><strong style="color:var(--sun-gold);" th:text="${e.referenceNumber}">NSH-1</strong></td>
+                <td>
+                    <div th:text="${e.customerName}">Name</div>
+                    <small style="color:var(--text-soft);" th:text="${e.mobile}">Mobile</small>
+                </td>
+                <td th:text="${e.cityOrVillage + ', ' + e.district + ' (' + e.pincode + ')'}">Location</td>
+                <td>
+                    <span th:text="${e.monthlyBillInr != null ? '₹' + e.monthlyBillInr : '-'}">-</span> /
+                    <small style="color:var(--text-soft);" th:text="${e.roofType}">RCC</small>
+                </td>
+                <td th:text="${e.scheduledVisitDate != null ? e.scheduledVisitDate : (e.preferredVisitDate != null ? e.preferredVisitDate + ' (pref)' : '-')}">-</td>
+                <td><span class="badge badge-teal" th:text="${e.status.labelEn}">New</span></td>
+                <td><a th:href="@{/admin/enquiries/{id}(id=${e.id})}" class="btn btn-ghost btn-sm">Manage</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

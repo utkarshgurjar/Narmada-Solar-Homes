@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="adminHead(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | Admin - Narmada Solar Homes'">Admin</title>
+    <link rel="stylesheet" th:href="@{/css/solar-theme.css}">
+</head>
+<body>
+
+<header th:fragment="adminNav(activeTab)" class="site-header">
+    <div class="container">
+        <nav class="nav-bar" aria-label="Admin navigation">
+            <a th:href="@{/admin/enquiries}" class="brand">
+                <img th:src="@{/images/narmada-logo.svg}" alt="Narmada Solar Homes" class="brand-logo">
+            </a>
+            <div style="display:flex; gap:0.8rem; flex-wrap:wrap; align-items:center;">
+                <a th:href="@{/admin/enquiries}" class="btn btn-sm"
+                   th:classappend="${activeTab == 'enquiries'} ? 'btn-sun' : 'btn-ghost'">Enquiries</a>
+                <a th:href="@{/admin/plans}" class="btn btn-sm"
+                   th:classappend="${activeTab == 'plans'} ? 'btn-sun' : 'btn-ghost'">Plans &amp; Prices</a>
+                <a th:href="@{/admin/settings}" class="btn btn-sm"
+                   th:classappend="${activeTab == 'settings'} ? 'btn-sun' : 'btn-ghost'">Settings &amp; Contact</a>
+                <a th:href="@{/admin/faqs}" class="btn btn-sm"
+                   th:classappend="${activeTab == 'faqs'} ? 'btn-sun' : 'btn-ghost'">FAQs</a>
+                <a th:href="@{/admin/gallery}" class="btn btn-sm"
+                   th:classappend="${activeTab == 'gallery'} ? 'btn-sun' : 'btn-ghost'">Gallery</a>
+                <a th:href="@{/}" class="btn btn-teal btn-sm" target="_blank">Public Site ↗</a>
+                <form th:action="@{/admin/logout}" method="post" style="margin:0;">
+                    <button type="submit" class="btn btn-ghost btn-sm">Logout</button>
+                </form>
+            </div>
+        </nav>
+    </div>
+</header>
+
+</body>
+</html>

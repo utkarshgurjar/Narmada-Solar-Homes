@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{admin/fragments :: adminHead('Plans & Prices')}"></head>
+<body>
+<header th:replace="~{admin/fragments :: adminNav('plans')}"></header>
+
+<main class="container section">
+    <h1 style="font-size:1.8rem;">Manage Plans &amp; Cost Break-ups</h1>
+    <p style="color:var(--text-soft);">Leave component cost fields blank to show "Shared after site visit" on the public website.</p>
+
+    <div th:if="${savedMsg}" class="alert alert-info" th:text="${savedMsg}">Saved</div>
+
+    <div style="display:grid; gap:1.25rem;">
+        <form th:each="plan : ${plans}" th:action="@{/admin/plans/{id}(id=${plan.id})}" method="post" class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+                <div>
+                    <span class="badge" th:text="${plan.sizeKw + ' kW'}">3 kW</span>
+                    <strong style="margin-left:0.5rem;" th:text="${plan.nameEn}">Plan</strong>
+                </div>
+                <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                    <input type="checkbox" name="active" value="true" th:checked="${plan.active}">
+                    <span>Visible on site</span>
+                </label>
+            </div>
+
+            <div class="grid-3">
+                <div class="form-group">
+                    <label class="form-label">Name (EN)</label>
+                    <input type="text" name="nameEn" class="form-control" th:value="${plan.nameEn}" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Name (HI)</label>
+                    <input type="text" name="nameHi" class="form-control" th:value="${plan.nameHi}" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Indicative Price Before Subsidy (₹)</label>
+                    <input type="number" step="0.01" name="indicativePriceInr" class="form-control" th:value="${plan.indicativePriceInr}" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Approx. Monthly Units</label>
+                    <input type="number" name="approxMonthlyUnits" class="form-control" th:value="${plan.approxMonthlyUnits}" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Roof Area (sq m)</label>
+                    <input type="number" name="roofAreaSqm" class="form-control" th:value="${plan.roofAreaSqm}" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Panels Cost (₹, optional)</label>
+                    <input type="number" step="0.01" name="panelsCost" class="form-control" th:value="${plan.panelsCost}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Inverter Cost (₹, optional)</label>
+                    <input type="number" step="0.01" name="inverterCost" class="form-control" th:value="${plan.inverterCost}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Structure Cost (₹, optional)</label>
+                    <input type="number" step="0.01" name="structureCost" class="form-control" th:value="${plan.structureCost}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Wiring &amp; Protection (₹, optional)</label>
+                    <input type="number" step="0.01" name="wiringProtectionCost" class="form-control" th:value="${plan.wiringProtectionCost}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Installation Cost (₹, optional)</label>
+                    <input type="number" step="0.01" name="installationCost" class="form-control" th:value="${plan.installationCost}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Net Metering Cost (₹, optional)</label>
+                    <input type="number" step="0.01" name="netMeteringCost" class="form-control" th:value="${plan.netMeteringCost}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Warranty Summary (EN, optional)</label>
+                    <input type="text" name="warrantySummaryEn" class="form-control" th:value="${plan.warrantySummaryEn}">
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="form-group">
+                    <label class="form-label">Warranty Summary (HI, optional)</label>
+                    <input type="text" name="warrantySummaryHi" class="form-control" th:value="${plan.warrantySummaryHi}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Suits (EN)</label>
+                    <input type="text" name="suitsEn" class="form-control" th:value="${plan.suitsEn}" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Suits (HI)</label>
+                    <input type="text" name="suitsHi" class="form-control" th:value="${plan.suitsHi}" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-sun btn-sm">Save Plan</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

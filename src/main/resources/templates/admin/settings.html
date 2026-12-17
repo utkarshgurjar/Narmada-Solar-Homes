@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{admin/fragments :: adminHead('Settings & Contact')}"></head>
+<body>
+<header th:replace="~{admin/fragments :: adminNav('settings')}"></header>
+
+<main class="container section">
+    <h1 style="font-size:1.8rem;">Calculator &amp; Contact Settings</h1>
+    <p style="color:var(--text-soft);">Updates apply immediately across the Subsidy Calculator, Header/Footer, and Contact page.</p>
+
+    <div th:if="${savedMsg}" class="alert alert-info" th:text="${savedMsg}">Saved</div>
+
+    <form th:action="@{/admin/settings}" method="post" class="card">
+        <div class="grid-2">
+            <div th:each="s : ${settings}" class="form-group">
+                <label th:for="${s.settingKey}" class="form-label">
+                    <span th:text="${s.labelEn}">Setting</span>
+                    <small style="color:var(--text-soft);" th:text="' (' + ${s.settingKey} + ')'"></small>
+                </label>
+                <input th:id="${s.settingKey}" th:name="${s.settingKey}" type="text" class="form-control"
+                       th:value="${s.settingValue}" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-sun">Save All Settings</button>
+    </form>
+</main>
+</body>
+</html>
