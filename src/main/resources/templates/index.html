@@ -22,6 +22,10 @@
             <p style="font-size:0.84rem; color:#fde68a; margin:0.5rem 0 0;" th:text="#{disclaimer.upTo300}">
                 Up to 300 free units/month advertised by the scheme (not guaranteed).
             </p>
+            <div class="alert alert-info" style="margin-top:0.9rem; padding:0.7rem 0.95rem; font-size:0.9rem;">
+                <strong th:text="${isHindi ? 'प्रोप्राइटर: ' + contact.ownerHi() : 'Owner: ' + contact.contactPerson()}">Owner</strong><br>
+                <span style="color:var(--text-muted);" th:text="${isHindi ? contact.addressHi() : contact.addressEn()}">Ganjbasoda</span>
+            </div>
         </div>
 
         <!-- Desktop Orbit Stage & Mobile Rotating Mini-Orbit -->
@@ -262,8 +266,8 @@
     <section class="section container" th:if="${!galleryItems.isEmpty()}">
         <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem;">
             <div>
-                <span class="eyebrow" th:text="${isHindi ? 'मध्य प्रदेश में सोलर सेटअप' : 'Madhya Pradesh Rooftop Setups'}">Setups</span>
-                <h2 style="margin-bottom:0;" th:text="${isHindi ? 'इंस्टॉलेशन संरचना व लेआउट' : 'Typical Rooftop Layouts'}">Layouts</h2>
+                <span class="eyebrow" th:text="${isHindi ? 'इंस्टॉलेशन के बाद दृश्य (उदाहरण)' : 'How Your Home Looks After Installation (Illustrative Examples)'}">Setups</span>
+                <h2 style="margin-bottom:0;" th:text="${isHindi ? 'सोलर रूफटॉप इंस्टॉलेशन गैलरी' : 'Rooftop Solar Installation Gallery'}">Layouts</h2>
             </div>
             <a th:href="@{/how-it-works}" class="btn btn-teal btn-sm" th:text="#{nav.howItWorks}">How It Works</a>
         </div>

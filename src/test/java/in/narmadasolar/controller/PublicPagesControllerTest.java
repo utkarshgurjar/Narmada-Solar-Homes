@@ -24,6 +24,7 @@ class PublicPagesControllerTest {
             mockMvc.perform(get(path))
                     .andExpect(status().isOk())
                     .andExpect(content().string(containsString("Subsidy rules last checked: December 2026")))
+                    .andExpect(content().string(containsString("Aditya Pratap Singh Gurjar (Kirwaya)")))
                     .andExpect(content().string(containsString("+91 95214 08939")))
                     .andExpect(content().string(containsString("https://wa.me/919521408939")));
         }

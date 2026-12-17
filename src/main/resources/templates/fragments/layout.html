@@ -117,7 +117,8 @@
             <div>
                 <img th:src="@{/images/narmada-logo.svg}" alt="Narmada Solar Homes" style="height:42px; width:auto; margin-bottom:0.35rem;">
                 <p style="color:var(--text-muted); font-size:0.88rem; margin:0.25rem 0;">
-                    <strong th:text="${contact.contactPerson()}"></strong>
+                    <span th:text="${isHindi ? 'प्रोप्राइटर: ' : 'Owner: '}">Owner: </span>
+                    <strong th:text="${isHindi ? contact.ownerHi() : contact.contactPerson()}"></strong>
                 </p>
                 <p style="color:var(--text-soft); font-size:0.88rem; margin:0.3rem 0;"
                    th:text="${isHindi ? contact.addressHi() : contact.addressEn()}"></p>

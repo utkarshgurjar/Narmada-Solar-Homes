@@ -22,8 +22,8 @@
         <div class="card">
             <h2 th:text="${isHindi ? 'व्यावसायिक विवरण' : 'Business Details'}">Business Info</h2>
             <p style="color:var(--text-muted); margin:0.4rem 0;">
-                <strong th:text="${isHindi ? 'संपर्क व्यक्ति' : 'Contact Person'}">Contact</strong>:
-                <span th:text="${contact.contactPerson()}"></span>
+                <strong th:text="${isHindi ? 'प्रोप्राइटर / मालिक' : 'Owner / Proprietor'}">Owner</strong>:
+                <span th:text="${isHindi ? contact.ownerHi() : contact.contactPerson()}"></span>
             </p>
             <p style="color:var(--text-muted); margin:0.4rem 0;">
                 <strong th:text="${isHindi ? 'फ़ोन / व्हाट्सएप' : 'Phone / WhatsApp'}">Phone</strong>:
