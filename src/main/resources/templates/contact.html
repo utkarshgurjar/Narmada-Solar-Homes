@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(#{nav.contact}, #{brand.tagline})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container">
+    <section class="page-banner">
+        <span class="eyebrow" th:text="#{brand.name}">Narmada Solar Homes</span>
+        <h1 th:text="#{nav.contact}">Contact</h1>
+        <p class="lead" th:text="${isHindi ? 'मुफ्त साइट विज़िट, सब्सिडी प्रक्रिया या प्लान विवरण के लिए हमसे संपर्क करें।' : 'Reach out to schedule a free rooftop site visit anywhere across Madhya Pradesh.'}"></p>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:2.5rem;">
+        <div class="card">
+            <h2 th:text="${isHindi ? 'सीधा संपर्क' : 'Direct Contact'}">Direct Contact</h2>
+            <p style="color:var(--text-muted);">
+                <strong th:text="${isHindi ? 'संपर्क व्यक्ति' : 'Contact Person'}">Contact Person</strong>:
+                <span th:text="${contact.contactPerson()}"></span>
+            </p>
+            <p style="color:var(--text-muted);">
+                <strong th:text="${isHindi ? 'फ़ोन' : 'Phone'}">Phone</strong>:
+                <a th:href="'tel:' + ${contact.phoneHref()}" th:text="${contact.phone()}"></a>
+            </p>
+            <p style="color:var(--text-muted);">
+                <strong th:text="${isHindi ? 'ईमेल' : 'Email'}">Email</strong>:
+                <a th:href="'mailto:' + ${contact.email()}" th:text="${contact.email()}"></a>
+            </p>
+            <p style="color:var(--text-muted);">
+                <strong th:text="${isHindi ? 'कार्यालय पता' : 'Office Address'}">Address</strong>:
+                <span th:text="${isHindi ? contact.addressHi() : contact.addressEn()}"></span>
+            </p>
+            <p style="color:var(--text-muted);">
+                <strong th:text="${isHindi ? 'कार्य समय' : 'Service Hours'}">Hours</strong>:
+                <span th:text="${isHindi ? contact.serviceHoursHi() : contact.serviceHoursEn()}"></span>
+            </p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+                <a class="btn btn-sun btn-sm" th:href="'tel:' + ${contact.phoneHref()}" th:text="#{action.call}">Call Now</a>
+                <a class="btn btn-teal btn-sm" th:href="'https://wa.me/' + ${contact.whatsappDigits()}" target="_blank" rel="noopener noreferrer" th:text="#{action.whatsapp}">WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 th:text="${isHindi ? 'ऑनलाइन साइट विज़िट बुक करें' : 'Book Online Site Visit'}">Book Site Visit</h2>
+            <p style="color:var(--text-muted);" th:text="#{enquiry.subtitle}"></p>
+            <a th:href="@{/enquiry}" class="btn btn-sun" th:text="#{hero.primaryCta}">Get free site visit</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

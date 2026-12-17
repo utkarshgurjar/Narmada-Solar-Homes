@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(#{nav.about}, #{brand.tagline})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container">
+    <section class="page-banner">
+        <span class="eyebrow" th:text="#{brand.name}">Narmada Solar Homes</span>
+        <h1 th:text="${isHindi ? 'नर्मदा सोलर होम्स के बारे में' : 'About Narmada Solar Homes'}">About Us</h1>
+        <p class="lead" th:text="${isHindi ? 'मध्य प्रदेश के घरों के लिए सरल, पारदर्शी और एंड-टू-एंड रूफटॉप सोलर सेवा।' : 'Transparent, end-to-end rooftop solar installation guidance for households across Madhya Pradesh.'}"></p>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:2rem;">
+        <div class="card">
+            <h2 th:text="${isHindi ? 'हम कैसे काम करते हैं' : 'How We Serve MP Homeowners'}">Our Approach</h2>
+            <p style="color:var(--text-muted);"
+               th:text="${isHindi ? 'ग्राहक केवल एक पूछताछ सबमिट करते हैं। इसके बाद हमारी टीम छत का निरीक्षण, पीएम सूर्य घर पोर्टल प्रक्रिया सहायता, इंस्टॉलेशन, डिस्कॉम नेट मीटरिंग और सब्सिडी फॉलो-अप संभालती है।' : 'Homeowners only submit one enquiry. From there, our team handles the physical site visit, PM Surya Ghar portal registration assistance, solar installation, DISCOM net metering coordination, and post-installation follow-up.'}"></p>
+            <p style="color:var(--text-soft); font-size:0.92rem;" th:text="#{disclaimer.notGovt}"></p>
+        </div>
+
+        <div class="card">
+            <h2 th:text="${isHindi ? 'व्यावसायिक विवरण' : 'Business Details'}">Business Info</h2>
+            <p style="color:var(--text-muted); margin:0.4rem 0;">
+                <strong th:text="${isHindi ? 'संपर्क व्यक्ति' : 'Contact Person'}">Contact</strong>:
+                <span th:text="${contact.contactPerson()}"></span>
+            </p>
+            <p style="color:var(--text-muted); margin:0.4rem 0;">
+                <strong th:text="${isHindi ? 'फ़ोन / व्हाट्सएप' : 'Phone / WhatsApp'}">Phone</strong>:
+                <a th:href="'tel:' + ${contact.phoneHref()}" th:text="${contact.phone()}"></a>
+            </p>
+            <p style="color:var(--text-muted); margin:0.4rem 0;">
+                <strong th:text="${isHindi ? 'पता' : 'Address'}">Address</strong>:
+                <span th:text="${isHindi ? contact.addressHi() : contact.addressEn()}"></span>
+            </p>
+            <p style="color:var(--text-muted); margin:0.4rem 0;">
+                <strong>GSTIN</strong>: <span th:text="${contact.gstNumber()}"></span>
+            </p>
+            <p style="color:var(--text-muted); margin:0.4rem 0;">
+                <strong th:text="${isHindi ? 'वेंडर पंजीकरण संख्या' : 'Vendor Registration No.'}">Vendor Reg</strong>:
+                <span th:text="${contact.vendorRegNumber()}"></span>
+            </p>
+        </div>
+    </section>
+
+    <section class="section" th:if="${!galleryItems.isEmpty()}">
+        <h2 th:text="${isHindi ? 'उदाहरण सोलर लेआउट गैलरी' : 'Illustrative Installation Gallery'}">Gallery</h2>
+        <div class="grid-3">
+            <article th:each="item : ${galleryItems}" class="card">
+                <img th:src="@{${item.imageUrl}}" th:alt="${isHindi ? item.titleHi : item.titleEn}" class="gallery-img" loading="lazy">
+                <h3 style="margin:0.75rem 0 0.25rem; font-size:1.05rem;" th:text="${isHindi ? item.titleHi : item.titleEn}">Title</h3>
+                <p style="color:var(--text-soft); font-size:0.9rem; margin:0;" th:text="${isHindi ? item.captionHi : item.captionEn}">Caption</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

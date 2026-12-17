@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(#{nav.eligibility}, #{elig.subtitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container">
+    <section class="page-banner">
+        <span class="eyebrow" th:text="${isHindi ? 'पीएम सूर्य घर नियम' : 'PM Surya Ghar Rules'}">Rules</span>
+        <h1 th:text="#{elig.title}">Eligibility, Documents &amp; DISCOMs</h1>
+        <p class="lead" th:text="#{elig.subtitle}">Subtitle</p>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:2rem;">
+        <div class="card">
+            <h2 th:text="#{elig.docs.title}">Documents Needed</h2>
+            <div class="alert alert-warn" th:text="#{elig.docs.warning}">Security Notice</div>
+            <ul style="color:var(--text-muted); display:grid; gap:0.55rem; padding-left:1.2rem;">
+                <li th:text="${isHindi ? 'आधार कार्ड (केवल साइट विज़िट / आधिकारिक पोर्टल पर)' : 'Aadhaar Card (verified during site visit / official portal only)'}"></li>
+                <li th:text="${isHindi ? 'ताज़ा बिजली बिल (उपभोक्ता नंबर और स्वीकृत लोड सहित)' : 'Recent electricity bill (showing consumer number and sanctioned load)'}"></li>
+                <li th:text="${isHindi ? 'बैंक पासबुक या कैंसल्ड चेक (सब्सिडी डीबीटी के लिए)' : 'Bank passbook or cancelled cheque (for direct subsidy transfer)'}"></li>
+                <li th:text="${isHindi ? 'छत के स्वामित्व का प्रमाण (बिजली बिल / प्रॉपर्टी दस्तावेज़)' : 'Roof ownership proof (electricity bill / property record)'}"></li>
+                <li th:text="${isHindi ? 'पासपोर्ट साइज फोटो' : 'Passport size photograph'}"></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2 th:text="#{elig.discoms.title}">Madhya Pradesh DISCOM Coverage</h2>
+            <ul style="color:var(--text-muted); display:grid; gap:0.65rem; padding-left:1.2rem;">
+                <li><strong>MPMKVVCL</strong> — <span th:text="${isHindi ? 'भोपाल क्षेत्र (मध्य क्षेत्र विद्युत वितरण कंपनी)' : 'Bhopal region'}"></span></li>
+                <li><strong>MPPKVVCL</strong> — <span th:text="${isHindi ? 'इंदौर एवं उज्जैन क्षेत्र (पश्चिम क्षेत्र विद्युत वितरण कंपनी)' : 'Indore region'}"></span></li>
+                <li><strong>MPPoKVVCL</strong> — <span th:text="${isHindi ? 'जबलपुर, सागर, रीवा एवं शहडोल क्षेत्र (पूर्व क्षेत्र विद्युत वितरण कंपनी)' : 'Jabalpur region'}"></span></li>
+            </ul>
+            <hr style="border:0; border-top:1px solid var(--surface-border); margin:1rem 0;">
+            <p style="color:var(--text-muted); margin:0.4rem 0;" th:text="#{home.highlight.mpNote}"></p>
+            <p style="color:var(--text-muted); margin:0.4rem 0;" th:text="#{home.highlight.rwa}"></p>
+            <p style="color:#fde68a; font-size:0.88rem; margin:0.75rem 0 0;" th:text="#{disclaimer.rules}"></p>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: riverDivider}"></div>
+
+    <section class="section">
+        <h2 th:text="#{elig.faq.title}">Frequently Asked Questions</h2>
+        <div style="display:grid; gap:0.85rem;">
+            <details th:each="faq : ${faqs}" class="card">
+                <summary style="cursor:pointer; font-weight:700; color:var(--sun-gold);"
+                         th:text="${isHindi ? faq.questionHi : faq.questionEn}">Question</summary>
+                <p style="margin:0.75rem 0 0; color:var(--text-muted);"
+                   th:text="${isHindi ? faq.answerHi : faq.answerEn}">Answer</p>
+            </details>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

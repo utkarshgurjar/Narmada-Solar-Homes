@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(#{nav.calculator}, #{calc.subtitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container">
+    <section class="page-banner">
+        <span class="eyebrow" th:text="#{disclaimer.estimate}">Estimates only</span>
+        <h1 th:text="#{calc.title}">Solar Subsidy &amp; Savings Calculator</h1>
+        <p class="lead" th:text="#{calc.subtitle}">Subtitle</p>
+    </section>
+
+    <section id="solarCalculatorRoot"
+             class="grid-2"
+             th:data-tariff="${tariff}"
+             th:data-units-per-kw="${unitsPerKw}"
+             th:data-custom-quote="#{calc.output.customQuote}"
+             th:data-years-label="#{calc.output.years}"
+             style="margin-bottom:2rem;">
+
+        <!-- Left: Inputs & Sun Dial Slider -->
+        <form th:action="@{/calculator}" method="get" class="card">
+            <div class="sun-dial-stage" style="margin-bottom:1.15rem;">
+                <div id="sunDialOrb" class="sun-dial-orb" style="width:110px; height:110px;">
+                    <span id="sunDialKwText" th:text="${result.selectedKw()} + ' kW'">3 kW</span>
+                </div>
+                <label for="calcSizeInput" class="form-label" style="text-align:center;" th:text="#{calc.input.size}">System Size (Sun Dial)</label>
+                <input id="calcSizeInput" name="size" type="range" min="1" max="10" step="1"
+                       th:value="${result.selectedKw()}"
+                       style="width:100%; accent-color:#fdb813; cursor:pointer;">
+                <div style="display:flex; justify-content:space-between; width:100%; font-size:0.8rem; color:var(--text-soft);">
+                    <span>1 kW</span><span>3 kW (Max Subsidy)</span><span>5 kW</span><span>10 kW</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="calcBillInput" class="form-label" th:text="#{calc.input.bill}">Average Monthly Bill (₹)</label>
+                <input id="calcBillInput" name="bill" type="number" min="0" step="100" class="form-control"
+                       th:value="${bill}" placeholder="e.g. 2500">
+            </div>
+
+            <div class="form-group">
+                <label for="calcUnitsInput" class="form-label" th:text="#{calc.input.units}">OR Monthly Units (kWh)</label>
+                <input id="calcUnitsInput" name="units" type="number" min="0" step="10" class="form-control"
+                       th:value="${units}" placeholder="e.g. 320">
+            </div>
+
+            <div class="form-group">
+                <label for="calcRoofInput" class="form-label" th:text="#{calc.input.roof}">Available Shadow-Free Roof Area (sq m)</label>
+                <input id="calcRoofInput" name="roof" type="number" min="0" step="5" class="form-control"
+                       th:value="${roof}" placeholder="e.g. 30">
+            </div>
+
+            <!-- Hidden DB prices map for live Sun Dial JS -->
+            <div id="planPriceData" style="display:none;">
+                <span th:each="entry : ${planPrices}" th:data-kw="${entry.key}" th:data-price="${entry.value}"></span>
+            </div>
+
+            <button type="submit" class="btn btn-teal" style="width:100%;"
+                    th:text="${isHindi ? 'अनुमान अपडेट करें' : 'Update Estimate'}">Update Estimate</button>
+        </form>
+
+        <!-- Right: Estimate Results -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
+                <h2 style="margin:0;" th:text="${isHindi ? 'अनुमानित परिणाम' : 'Estimated Breakdown'}">Estimated Breakdown</h2>
+                <span class="badge" th:text="${isHindi ? 'अनुमान मात्र' : 'Estimate Only'}">Estimate Only</span>
+            </div>
+
+            <div id="calcRoofWarning" class="alert alert-warn"
+                 th:style="${result.roofConstrained()} ? '' : 'display:none;'"
+                 th:text="#{calc.roofWarning}">Roof constraint note</div>
+
+            <table class="breakup-table">
+                <tbody>
+                <tr>
+                    <th scope="row" th:text="#{calc.output.recommended}">Recommended Size</th>
+                    <td id="outRecommendedKw" th:text="${result.recommendedKw()} + ' kW'">3 kW</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{calc.output.indicative}">Indicative System Price</th>
+                    <td id="outIndicativePrice" th:text="${result.indicativePriceInr() != null ? indicativeFormatted : #messages.msg('calc.output.customQuote')}">₹1,90,000</td>
+                </tr>
+                <tr class="highlight">
+                    <th scope="row" th:text="#{calc.output.subsidy}">Central Subsidy</th>
+                    <td id="outSubsidy" th:text="${subsidyFormatted}">₹78,000</td>
+                </tr>
+                <tr class="total">
+                    <th scope="row" th:text="#{calc.output.netCost}">Estimated Net Cost</th>
+                    <td id="outNetCost" th:text="${result.estimatedNetCostInr() != null ? netCostFormatted : #messages.msg('calc.output.customQuote')}">₹1,12,000</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{calc.output.units}">Estimated Monthly Generation</th>
+                    <td id="outMonthlyUnits" th:text="'~' + ${result.estimatedMonthlyUnits()} + ' kWh'">~360 kWh</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{calc.output.savings}">Estimated Monthly Savings</th>
+                    <td id="outMonthlySavings" th:text="'~' + ${savingsFormatted}">~₹2,520</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{calc.output.payback}">Estimated Payback</th>
+                    <td id="outPayback" th:text="${result.estimatedPaybackYears() != null ? '~' + result.estimatedPaybackYears() + ' ' + #messages.msg('calc.output.years') : #messages.msg('calc.output.customQuote')}">~3.7 years</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <p style="font-size:0.84rem; color:var(--text-soft); margin:0.4rem 0;"
+               th:text="#{calc.assumptions(${unitsPerKw}, ${tariff})}">Assumptions</p>
+            <p style="font-size:0.84rem; color:#fde68a; margin:0.4rem 0 1rem;" th:text="#{disclaimer.estimate}"></p>
+
+            <a th:href="@{/enquiry}" class="btn btn-sun" style="width:100%;" th:text="#{hero.primaryCta}">Get free site visit</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

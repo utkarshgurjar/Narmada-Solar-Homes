@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(#{enquiry.title}, #{enquiry.subtitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container">
+    <section class="page-banner">
+        <span class="eyebrow" th:text="#{brand.name}">Narmada Solar Homes</span>
+        <h1 th:text="#{enquiry.title}">Get Your Free Site Visit</h1>
+        <p class="lead" th:text="#{enquiry.subtitle}">Subtitle</p>
+    </section>
+
+    <!-- Success confirmation -->
+    <section th:if="${submittedRef != null}" class="card" style="margin-bottom:2rem; border-color:var(--narmada-teal);">
+        <span class="badge badge-teal" th:text="${isHindi ? 'पुष्टिकरण' : 'Confirmed'}">Confirmed</span>
+        <h2 style="margin-top:0.65rem; color:#5eead4;" th:text="#{enquiry.refSuccess}">Enquiry received!</h2>
+        <p style="color:var(--text-muted);"
+           th:text="${isHindi ? 'धन्यवाद ' + submittedName + ' जी। हमारी टीम साइट विज़िट तय करने के लिए आपसे संपर्क करेगी।' : 'Thank you, ' + submittedName + '. Our team will call you shortly to confirm your free rooftop site visit.'}"></p>
+        <div class="alert alert-info" style="font-size:1.08rem;">
+            <strong th:text="#{enquiry.refLabel}">Reference Number</strong>:
+            <strong style="color:var(--sun-gold); letter-spacing:0.04em;" th:text="${submittedRef}">NSH-20261218-0000</strong>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a th:href="@{/track(ref=${submittedRef}, mobile=${submittedMobile})}" class="btn btn-sun btn-sm"
+               th:text="#{nav.track}">Track Enquiry</a>
+            <a th:href="@{/plans}" class="btn btn-ghost btn-sm" th:text="#{nav.plans}">View Plans</a>
+        </div>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:2.5rem;" th:if="${submittedRef == null}">
+        <form th:action="@{/enquiry}" th:object="${enquiryForm}" method="post" class="card" novalidate>
+            <div th:if="${spamBlocked}" class="alert alert-error"
+                 th:text="${isHindi ? 'अनुरोध सत्यापित नहीं हो सका। कृपया कुछ सेकंड प्रतीक्षा करके पुनः सबमिट करें।' : 'Submission could not be verified. Please wait a moment and try again.'}"></div>
+            <div th:if="${rateLimited}" class="alert alert-warn"
+                 th:text="${isHindi ? 'बहुत अधिक अनुरोध भेजे गए हैं। कृपया कुछ मिनट बाद पुनः प्रयास करें या कॉल करें।' : 'Too many enquiries submitted recently from this connection. Please try again in a few minutes or call us directly.'}"></div>
+
+            <!-- Honeypot & load timestamp -->
+            <div class="sr-only" aria-hidden="true">
+                <label for="website">Leave blank</label>
+                <input id="website" type="text" th:field="*{website}" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" th:field="*{formLoadedAt}">
+
+            <div class="form-group">
+                <label for="customerName" class="form-label" th:text="${isHindi ? 'पूरा नाम *' : 'Full Name *'}">Full Name *</label>
+                <input id="customerName" type="text" th:field="*{customerName}" class="form-control" required>
+                <div class="field-error" th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="mobile" class="form-label" th:text="${isHindi ? 'मोबाइल नंबर (10 अंक) *' : 'Mobile Number (10 digits) *'}">Mobile *</label>
+                <input id="mobile" type="tel" th:field="*{mobile}" class="form-control" placeholder="e.g. 9521408939" required>
+                <div class="field-error" th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}"></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="cityOrVillage" class="form-label" th:text="${isHindi ? 'गाँव या शहर *' : 'Village or City *'}">City *</label>
+                    <input id="cityOrVillage" type="text" th:field="*{cityOrVillage}" class="form-control" placeholder="e.g. Ganjbasoda" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('cityOrVillage')}" th:errors="*{cityOrVillage}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="district" class="form-label" th:text="${isHindi ? 'जिला *' : 'District *'}">District *</label>
+                    <input id="district" type="text" list="mpDistrictList" th:field="*{district}" class="form-control" placeholder="e.g. Vidisha" required>
+                    <datalist id="mpDistrictList">
+                        <option th:each="d : ${districts}" th:value="${d}"></option>
+                    </datalist>
+                    <div class="field-error" th:if="${#fields.hasErrors('district')}" th:errors="*{district}"></div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="pincode" class="form-label" th:text="${isHindi ? 'पिनकोड (6 अंक) *' : 'Pincode (6 digits) *'}">Pincode *</label>
+                    <input id="pincode" type="text" th:field="*{pincode}" class="form-control" maxlength="6" placeholder="e.g. 464221" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('pincode')}" th:errors="*{pincode}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="monthlyBillInr" class="form-label" th:text="${isHindi ? 'मासिक बिजली बिल (₹, वैकल्पिक)' : 'Monthly Bill (₹, optional)'}">Monthly Bill</label>
+                    <input id="monthlyBillInr" type="number" min="100" step="100" th:field="*{monthlyBillInr}" class="form-control" placeholder="e.g. 2500">
+                    <div class="field-error" th:if="${#fields.hasErrors('monthlyBillInr')}" th:errors="*{monthlyBillInr}"></div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="roofType" class="form-label" th:text="${isHindi ? 'छत का प्रकार *' : 'Roof Type *'}">Roof Type *</label>
+                    <select id="roofType" th:field="*{roofType}" class="form-control" required>
+                        <option value="" th:text="${isHindi ? '-- चुनें --' : '-- Select --'}">-- Select --</option>
+                        <option value="RCC Flat Roof" th:text="${isHindi ? 'आरसीसी पक्की छत (RCC Flat Roof)' : 'RCC Flat Roof'}">RCC Flat Roof</option>
+                        <option value="Tin / Metal Sheet" th:text="${isHindi ? 'टिन / मेटल शीट छत' : 'Tin / Metal Sheet'}">Tin / Metal Sheet</option>
+                        <option value="Sloped Tile Roof" th:text="${isHindi ? 'ढलान / खपरैल छत' : 'Sloped Tile Roof'}">Sloped Tile Roof</option>
+                        <option value="Other" th:text="${isHindi ? 'अन्य' : 'Other'}">Other</option>
+                    </select>
+                    <div class="field-error" th:if="${#fields.hasErrors('roofType')}" th:errors="*{roofType}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="preferredVisitDate" class="form-label" th:text="${isHindi ? 'पसंदीदा विज़िट तारीख (वैकल्पिक)' : 'Preferred Visit Date (optional)'}">Visit Date</label>
+                    <input id="preferredVisitDate" type="date" th:field="*{preferredVisitDate}" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message" class="form-label" th:text="${isHindi ? 'संदेश (वैकल्पिक)' : 'Message (optional)'}">Message</label>
+                <textarea id="message" rows="3" th:field="*{message}" class="form-control"
+                          th:placeholder="${isHindi ? 'कनेक्शन लोड या कोई प्रश्न...' : 'Sanctioned load, roof access notes, or questions...'}"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label style="display:flex; gap:0.6rem; align-items:flex-start; cursor:pointer; font-size:0.9rem; color:var(--text-muted);">
+                    <input type="checkbox" th:field="*{consentGiven}" style="margin-top:0.25rem;">
+                    <span th:text="${isHindi ? 'मैं नर्मदा सोलर होम्स टीम को साइट विज़िट और सोलर कोटेशन के लिए कॉल/व्हाट्सएप द्वारा संपर्क करने की सहमति देता/देती हूँ।' : 'I consent to Narmada Solar Homes contacting me by phone/WhatsApp to arrange a free site visit and solar quote.'}"></span>
+                </label>
+                <div class="field-error" th:if="${#fields.hasErrors('consentGiven')}" th:errors="*{consentGiven}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-sun" style="width:100%;" th:text="#{action.submit}">Submit Enquiry</button>
+        </form>
+
+        <div class="card">
+            <h2 th:text="${isHindi ? 'महत्वपूर्ण सुरक्षा व प्रक्रिया सूचना' : 'Safe & Simple Process'}">Safe Process</h2>
+            <div class="alert alert-warn" th:text="#{elig.docs.warning}">
+                Do not share Aadhaar or bank details online.
+            </div>
+            <ul style="color:var(--text-muted); display:grid; gap:0.65rem; padding-left:1.15rem;">
+                <li th:text="${isHindi ? 'सबमिट करने के तुरंत बाद आपको रेफरेंस नंबर मिलेगा।' : 'You get a unique reference number immediately after submit.'}"></li>
+                <li th:text="${isHindi ? 'हमारी टीम छाया-मुक्त छत की माप और अंतिम कोटेशन के लिए मुफ्त साइट विज़िट करेगी।' : 'Our team visits your roof at no cost to verify shadow-free space and provide a final quote.'}"></li>
+                <li th:text="${isHindi ? 'गंजबासौदा, विदिशा, भोपाल, नर्मदापुरम और पूरे मध्य प्रदेश में सेवा।' : 'Serving Ganjbasoda, Vidisha, Bhopal, Narmadapuram & across Madhya Pradesh.'}"></li>
+            </ul>
+            <p style="margin-top:1rem; color:var(--text-soft); font-size:0.9rem;">
+                <strong th:text="${contact.contactPerson()}"></strong><br>
+                <span th:text="${contact.phone()}"></span>
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

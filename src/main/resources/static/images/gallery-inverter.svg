@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="invTitle">
+  <title id="invTitle">Grid-Tied Inverter, Protection and Net Meter Layout</title>
+  <rect width="640" height="380" fill="#0b132b" rx="16"/>
+  <rect x="44" y="44" width="552" height="292" rx="14" fill="#111c3a" stroke="#1e3a5f" stroke-width="2"/>
+  <!-- DCDB -->
+  <rect x="82" y="132" width="100" height="90" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+  <text x="132" y="182" text-anchor="middle" fill="#fdba74" font-family="system-ui, sans-serif" font-size="15" font-weight="700">DCDB</text>
+  <!-- Inverter -->
+  <rect x="250" y="110" width="140" height="134" rx="12" fill="#0f172a" stroke="#fdb813" stroke-width="2.5"/>
+  <rect x="275" y="134" width="90" height="34" rx="4" fill="#0d9488" opacity="0.35" stroke="#2dd4bf"/>
+  <text x="320" y="156" text-anchor="middle" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="13">GRID-TIED</text>
+  <text x="320" y="212" text-anchor="middle" fill="#fde047" font-family="system-ui, sans-serif" font-size="15" font-weight="700">INVERTER</text>
+  <!-- ACDB + Net Meter -->
+  <rect x="458" y="132" width="106" height="90" rx="8" fill="#1e293b" stroke="#14b8a6" stroke-width="2"/>
+  <text x="511" y="172" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13" font-weight="700">ACDB &amp;</text>
+  <text x="511" y="192" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13" font-weight="700">NET METER</text>
+  <!-- Connections -->
+  <line x1="182" y1="177" x2="250" y2="177" stroke="#f97316" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="390" y1="177" x2="458" y2="177" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="320" y="294" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="15">DC Protection → Inverter → AC Protection &amp; DISCOM Bi-Directional Net Meter</text>
+</svg>

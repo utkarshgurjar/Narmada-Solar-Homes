@@ -1,0 +1,73 @@
+INSERT INTO solar_plans (
+    size_kw, name_en, name_hi, indicative_price_inr, approx_monthly_units, roof_area_sqm,
+    suits_en, suits_hi, display_order, active
+) VALUES
+(1, '1 kW Home Starter', '1 kW होम स्टार्टर', 65000.00, 120, 10,
+ 'Small homes with 1–2 fans, lights, TV and low monthly bills (approx. up to 120 units/month).',
+ 'छोटे घर (1–2 पंखे, लाइट, टीवी और कम मासिक बिजली बिल, लगभग 120 यूनिट/माह तक) के लिए उपयुक्त।', 1, TRUE),
+(2, '2 kW Compact Home', '2 kW कॉम्पैक्ट होम', 130000.00, 240, 20,
+ '2 BHK households running lights, fans, fridge, washing machine and cooler.',
+ '2 BHK घर जिनमें लाइट, पंखे, फ्रिज, वॉशिंग मशीन और कूलर चलते हैं, उनके लिए उपयुक्त।', 2, TRUE),
+(3, '3 kW Popular Family', '3 kW पॉपुलर फैमिली', 190000.00, 360, 30,
+ '3 BHK families with 1 AC, fridge, water pump and regular daytime usage. Maximum central subsidy tier.',
+ '3 BHK परिवार जिनमें 1 एसी, फ्रिज, पानी की मोटर और नियमित उपयोग होता है (अधिकतम केंद्रीय सब्सिडी स्तर)।', 3, TRUE),
+(4, '4 kW Comfort Home', '4 kW कम्फर्ट होम', 250000.00, 480, 40,
+ 'Larger homes with 1–2 ACs, geyser and higher daytime load.',
+ 'बड़े घर जिनमें 1–2 एसी, गीज़र और अधिक दिन की बिजली खपत होती है।', 4, TRUE),
+(5, '5 kW High-Load Home', '5 kW हाई-लोड होम', 310000.00, 600, 50,
+ 'Independent bungalows or joint families with multiple ACs and heavy appliances.',
+ 'स्वतंत्र बंगले या संयुक्त परिवार जिनमें एक से अधिक एसी और भारी उपकरण चलते हैं।', 5, TRUE);
+
+INSERT INTO site_settings (setting_key, setting_value, label_en) VALUES
+('calc.tariff_per_unit', '7.00', 'Assumed electricity tariff (INR per unit) for estimate'),
+('calc.units_per_kw_month', '120', 'Estimated monthly generation (units per kW)'),
+('company.phone', '+91-00000-00000', 'Public phone placeholder'),
+('company.whatsapp', '910000000000', 'WhatsApp number digits without +'),
+('company.email', 'contact@narmadasolar.example', 'Public contact email placeholder'),
+('company.address_en', 'Office Address Placeholder, Madhya Pradesh, India', 'Office address (English)'),
+('company.address_hi', 'कार्यालय पता प्लेसहोल्डर, मध्य प्रदेश, भारत', 'Office address (Hindi)'),
+('company.gst_number', '23XXXXX0000X1ZX (Placeholder)', 'GSTIN placeholder'),
+('company.vendor_reg_number', 'MP-VENDOR-REG-PLACEHOLDER', 'Vendor registration placeholder'),
+('company.service_hours_en', 'Mon – Sat, 9:30 AM – 6:30 PM', 'Working hours (English)'),
+('company.service_hours_hi', 'सोमवार – शनिवार, सुबह 9:30 – शाम 6:30', 'Working hours (Hindi)');
+
+INSERT INTO faqs (question_en, question_hi, answer_en, answer_hi, category, display_order, active) VALUES
+('How much central subsidy is available under PM Surya Ghar: Muft Bijli Yojana?',
+ 'पीएम सूर्य घर: मुफ्त बिजली योजना के तहत कितनी केंद्रीय सब्सिडी मिलती है?',
+ 'For individual residential homes: ₹30,000 per kW for the first 2 kW and ₹18,000 for the 3rd kW, capped at a maximum of ₹78,000 (3 kW and above receive ₹78,000). Housing societies/RWAs for common facilities receive ₹18,000 per kW up to 500 kW.',
+ 'व्यक्तिगत घरों के लिए: पहले 2 kW पर ₹30,000 प्रति kW और तीसरे kW पर ₹18,000, अधिकतम ₹78,000 तक (3 kW और उससे अधिक पर ₹78,000)। हाउसिंग सोसायटी के कॉमन एरिया के लिए 500 kW तक ₹18,000 प्रति kW सब्सिडी है।',
+ 'SUBSIDY', 1, TRUE),
+('Is there any additional Madhya Pradesh state subsidy on top of the central subsidy?',
+ 'क्या मध्य प्रदेश में केंद्रीय सब्सिडी के अलावा कोई राज्य सब्सिडी भी मिलती है?',
+ 'No additional Madhya Pradesh state subsidy for individual residential rooftop solar homes was found. Central subsidy under PM Surya Ghar applies across Madhya Pradesh.',
+ 'व्यक्तिगत आवासीय रूफटॉप सोलर के लिए मध्य प्रदेश की कोई अतिरिक्त राज्य सब्सिडी नहीं पाई गई है। पूरे मध्य प्रदेश में पीएम सूर्य घर की केंद्रीय सब्सिडी लागू होती है।',
+ 'SUBSIDY', 2, TRUE),
+('When and how is the subsidy received?',
+ 'सब्सिडी कब और कैसे प्राप्त होती है?',
+ 'The subsidy is transferred directly to the customer''s bank account after system installation, DISCOM inspection, and net meter commissioning.',
+ 'सिस्टम लगने, डिस्कॉम (DISCOM) निरीक्षण और नेट मीटर चालू होने के बाद सब्सिडी सीधे ग्राहक के बैंक खाते में भेजी जाती है।',
+ 'SUBSIDY', 3, TRUE),
+('Which DISCOMs serve Madhya Pradesh homes?',
+ 'मध्य प्रदेश के घरों में कौन-कौन सी बिजली वितरण कंपनियां (DISCOM) काम करती हैं?',
+ 'Madhya Pradesh has three regional DISCOMs: MPMKVVCL (Bhopal region), MPPKVVCL (Indore region), and MPPoKVVCL (Jabalpur region). Our team handles the paperwork and net metering coordination for your DISCOM.',
+ 'मध्य प्रदेश में तीन क्षेत्रीय डिस्कॉम हैं: MPMKVVCL (भोपाल क्षेत्र), MPPKVVCL (इंदौर क्षेत्र) और MPPoKVVCL (जबलपुर क्षेत्र)। हमारी टीम आपके डिस्कॉम के लिए कागज़ी प्रक्रिया और नेट मीटरिंग समन्वय संभालती है।',
+ 'ELIGIBILITY', 4, TRUE),
+('Do I need to upload Aadhaar or bank details on this website?',
+ 'क्या मुझे इस वेबसाइट पर आधार या बैंक विवरण अपलोड करना होगा?',
+ 'No. We never collect Aadhaar numbers or bank details online. You only submit a free site-visit enquiry. Required documents are verified in person during site visit and uploaded on the official national portal (pmsuryaghar.gov.in).',
+ 'नहीं। हम ऑनलाइन कभी भी आधार नंबर या बैंक विवरण नहीं लेते। आप केवल निःशुल्क साइट विज़िट पूछताछ सबमिट करते हैं। आवश्यक दस्तावेज़ साइट विज़िट के समय देखे जाते हैं और आधिकारिक पोर्टल (pmsuryaghar.gov.in) पर अपलोड किए जाते हैं।',
+ 'DOCUMENTS', 5, TRUE);
+
+INSERT INTO gallery_items (title_en, title_hi, caption_en, caption_hi, location_district, system_kw, image_url, display_order, active) VALUES
+('Rooftop Array Concept — RCC Roof', 'आरसीसी छत पर सोलर पैनल सेटअप',
+ 'Elevated GI mounting structure leaving roof space usable underneath (illustrative diagram).',
+ 'ऊंची जीआई माउंटिंग संरचना जिससे छत की जगह नीचे से उपयोग योग्य रहती है (उदाहरण चित्र)।',
+ 'Bhopal', 3, '/images/gallery-rcc.svg', 1, TRUE),
+('Net Metering & Inverter Setup', 'नेट मीटरिंग और इन्वर्टर सेटअप',
+ 'Grid-tied inverter, AC/DC protection boxes, earthing and bi-directional net meter layout (illustrative diagram).',
+ 'ग्रिड-टाइड इन्वर्टर, एसी/डीसी सुरक्षा बॉक्स, अर्थिंग और बाई-डायरेक्शनल नेट मीटर व्यवस्था (उदाहरण चित्र)।',
+ 'Indore', 2, '/images/gallery-inverter.svg', 2, TRUE),
+('Elevated Structure — Tin/Sloped Roof', 'टिन/ढलान वाली छत पर सोलर सेटअप',
+ 'Non-penetrating clamp mounting designed for residential sloped or sheet roofs (illustrative diagram).',
+ 'ढलान या शीट वाली छतों के लिए सुरक्षित क्लैम्प माउंटिंग डिज़ाइन (उदाहरण चित्र)।',
+ 'Jabalpur', 5, '/images/gallery-sloped.svg', 3, TRUE);

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(#{nav.plans}, #{plans.subtitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container">
+    <section class="page-banner">
+        <span class="eyebrow" th:text="#{disclaimer.indicativePrice}">Indicative price, final quote after site visit</span>
+        <h1 th:text="#{plans.title}">Rooftop Solar Plans</h1>
+        <p class="lead" th:text="#{plans.subtitle}">Subtitle</p>
+    </section>
+
+    <div class="alert alert-info">
+        <span th:text="#{disclaimer.upTo300}">Up to 300 free units</span>
+    </div>
+
+    <section class="grid-3" style="margin-bottom:2.5rem;">
+        <article th:each="dto : ${plans}" class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                    <span class="badge" th:text="${dto.plan().sizeKw} + ' kW'">3 kW</span>
+                    <span class="badge badge-teal" th:text="'~' + ${dto.plan().roofAreaSqm} + ' sq m'">~30 sq m</span>
+                </div>
+                <h2 style="margin:0.7rem 0 0.35rem; font-size:1.3rem;" th:text="${dto.displayName(isHindi)}">Plan Name</h2>
+                <p style="font-size:0.82rem; color:var(--text-soft); margin:0 0 0.9rem;" th:text="#{disclaimer.indicativePrice}">
+                    Indicative price, final quote after site visit
+                </p>
+
+                <table class="breakup-table">
+                    <tbody>
+                    <tr>
+                        <th scope="row" th:text="#{plans.beforeSubsidy}">Price before subsidy</th>
+                        <td th:text="${dto.grossFormatted()}">₹1,90,000</td>
+                    </tr>
+                    <tr class="highlight">
+                        <th scope="row" th:text="#{plans.centralSubsidy}">Central subsidy</th>
+                        <td th:text="${dto.subsidyFormatted()}">₹78,000</td>
+                    </tr>
+                    <tr class="total">
+                        <th scope="row" th:text="#{plans.netEstimate}">Final net cost</th>
+                        <td th:text="${dto.netFormatted()}">₹1,12,000</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" th:text="#{plans.monthlyUnits}">Approx. monthly units</th>
+                        <td th:text="'~' + ${dto.plan().approxMonthlyUnits} + ' kWh'">~360 kWh</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" th:text="#{plans.roofArea}">Roof area</th>
+                        <td th:text="'~' + ${dto.plan().roofAreaSqm} + ' sq m'">~30 sq m</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <p style="font-size:0.9rem; color:var(--text-muted); margin:0.6rem 0 1rem;">
+                    <strong th:text="#{plans.suitsFor}">Best suited for</strong>:
+                    <span th:text="${dto.displaySuits(isHindi)}">Family</span>
+                </p>
+            </div>
+
+            <div style="display:grid; gap:0.55rem;">
+                <button type="button"
+                        class="btn btn-teal btn-sm"
+                        data-plan-trigger="true"
+                        th:data-plan-kw="${dto.plan().sizeKw}"
+                        th:data-plan-name="${dto.displayName(isHindi)}"
+                        th:data-gross="${dto.grossFormatted()}"
+                        th:data-subsidy="${dto.subsidyFormatted()}"
+                        th:data-net="${dto.netFormatted()}"
+                        th:data-panels="${dto.panelsFormatted()}"
+                        th:data-inverter="${dto.inverterFormatted()}"
+                        th:data-structure="${dto.structureFormatted()}"
+                        th:data-wiring="${dto.wiringFormatted()}"
+                        th:data-installation="${dto.installationFormatted()}"
+                        th:data-net-metering="${dto.netMeteringFormatted()}"
+                        th:data-warranty="${dto.displayWarranty(isHindi)}"
+                        th:data-fallback="#{disclaimer.sharedAfterVisit}"
+                        th:text="#{plans.viewBreakup}">View full cost break-up</button>
+
+                <a th:href="@{/enquiry}" class="btn btn-sun btn-sm" th:text="#{plans.bookVisit}">Book free site visit</a>
+            </div>
+        </article>
+    </section>
+</main>
+
+<div th:replace="~{fragments/layout :: breakupModal}"></div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

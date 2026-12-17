@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(#{nav.howItWorks}, #{steps.subtitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container">
+    <section class="page-banner">
+        <span class="eyebrow" th:text="${isHindi ? 'पूर्ण मार्गदर्शन प्रक्रिया' : 'End-to-End Rooftop Journey'}">Orbit Process</span>
+        <h1 th:text="#{steps.title}">How It Works</h1>
+        <p class="lead" th:text="#{steps.subtitle}">Subtitle</p>
+    </section>
+
+    <section class="orbit-steps" style="margin-bottom:2rem;">
+        <article class="orbit-step-card">
+            <div class="step-planet" aria-hidden="true">1</div>
+            <div>
+                <h2 style="font-size:1.15rem;" th:text="#{steps.1.title}">1. Enquiry</h2>
+                <p style="color:var(--text-muted); margin:0;" th:text="#{steps.1.desc}"></p>
+            </div>
+        </article>
+        <article class="orbit-step-card">
+            <div class="step-planet teal" aria-hidden="true">2</div>
+            <div>
+                <h2 style="font-size:1.15rem;" th:text="#{steps.2.title}">2. Site Visit</h2>
+                <p style="color:var(--text-muted); margin:0;" th:text="#{steps.2.desc}"></p>
+            </div>
+        </article>
+        <article class="orbit-step-card">
+            <div class="step-planet" aria-hidden="true">3</div>
+            <div>
+                <h2 style="font-size:1.15rem;" th:text="#{steps.3.title}">3. Portal Registration &amp; Paperwork</h2>
+                <p style="color:var(--text-muted); margin:0;" th:text="#{steps.3.desc}"></p>
+            </div>
+        </article>
+        <article class="orbit-step-card">
+            <div class="step-planet teal" aria-hidden="true">4</div>
+            <div>
+                <h2 style="font-size:1.15rem;" th:text="#{steps.4.title}">4. Installation</h2>
+                <p style="color:var(--text-muted); margin:0;" th:text="#{steps.4.desc}"></p>
+            </div>
+        </article>
+        <article class="orbit-step-card">
+            <div class="step-planet" aria-hidden="true">5</div>
+            <div>
+                <h2 style="font-size:1.15rem;" th:text="#{steps.5.title}">5. DISCOM Inspection &amp; Net Meter</h2>
+                <p style="color:var(--text-muted); margin:0;" th:text="#{steps.5.desc}"></p>
+            </div>
+        </article>
+        <article class="orbit-step-card">
+            <div class="step-planet teal" aria-hidden="true">6</div>
+            <div>
+                <h2 style="font-size:1.15rem;" th:text="#{steps.6.title}">6. Subsidy in Bank</h2>
+                <p style="color:var(--text-muted); margin:0;" th:text="#{steps.6.desc}"></p>
+            </div>
+        </article>
+        <article class="orbit-step-card" style="grid-column: 1 / -1;">
+            <div class="step-planet" aria-hidden="true">7</div>
+            <div>
+                <h2 style="font-size:1.15rem;" th:text="#{steps.7.title}">7. Service &amp; Follow-Up</h2>
+                <p style="color:var(--text-muted); margin:0;" th:text="#{steps.7.desc}"></p>
+            </div>
+        </article>
+    </section>
+
+    <div style="text-align:center; margin-bottom:2rem;">
+        <a th:href="@{/enquiry}" class="btn btn-sun" th:text="#{hero.primaryCta}">Get free site visit</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 68" role="img" aria-label="Narmada Solar Homes Logo">
+  <defs>
+    <linearGradient id="logoSun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#fdb813"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="logoLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+  <!-- Sun rays behind roof -->
+  <g stroke="#fdb813" stroke-width="2" stroke-linecap="round" opacity="0.9">
+    <line x1="44" y1="4" x2="44" y2="9"/>
+    <line x1="56" y1="7" x2="53" y2="11"/>
+    <line x1="63" y1="15" x2="58" y2="17"/>
+    <line x1="32" y1="7" x2="35" y2="11"/>
+  </g>
+  <circle cx="44" cy="20" r="10.5" fill="url(#logoSun)"/>
+  <!-- Navy house roofline with solar grid -->
+  <polygon points="10,27 33,10 56,27 52,27 33,14 14,27" fill="#0f294a" stroke="#60a5fa" stroke-width="1"/>
+  <polygon points="18,26 33,15 48,26" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1"/>
+  <line x1="26" y1="20" x2="40" y2="20" stroke="#93c5fd" stroke-width="0.9"/>
+  <line x1="33" y1="15" x2="33" y2="26" stroke="#93c5fd" stroke-width="0.9"/>
+  <line x1="25" y1="20.5" x2="22" y2="26" stroke="#93c5fd" stroke-width="0.8"/>
+  <line x1="41" y1="20.5" x2="44" y2="26" stroke="#93c5fd" stroke-width="0.8"/>
+  <!-- Eco leaves on right -->
+  <path d="M208 26 C214 14, 228 13, 232 18 C227 25, 217 28, 208 26 Z" fill="url(#logoLeaf)"/>
+  <path d="M214 31 C222 25, 234 28, 236 33 C229 37, 220 35, 214 31 Z" fill="#22c55e" opacity="0.88"/>
+  <!-- Wordmark -->
+  <text x="66" y="30" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">Narmada</text>
+  <text x="67" y="47" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="800" letter-spacing="0.2">Solar Homes</text>
+  <text x="67" y="61" fill="#cbd5e1" font-family="system-ui, 'Noto Sans Devanagari', sans-serif" font-size="10.2" font-weight="600">आपका पूरा सोलर पार्टनर</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="rccTitle">
+  <title id="rccTitle">Elevated GI Mounting Structure on RCC Flat Roof</title>
+  <defs>
+    <linearGradient id="skyRcc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="65%" stop-color="#1c2541"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="sunRcc" cx="80%" cy="22%" r="22%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#skyRcc)" rx="16"/>
+  <circle cx="512" cy="84" r="78" fill="url(#sunRcc)"/>
+  <circle cx="512" cy="84" r="28" fill="#fdb813"/>
+  <path d="M0 320 Q160 296 320 320 T640 312 L640 380 L0 380 Z" fill="#0d9488" opacity="0.28"/>
+  <rect x="85" y="230" width="470" height="105" rx="6" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <rect x="75" y="218" width="490" height="14" rx="4" fill="#334155"/>
+  <!-- GI Pillars -->
+  <line x1="150" y1="155" x2="150" y2="218" stroke="#94a3b8" stroke-width="6"/>
+  <line x1="270" y1="138" x2="270" y2="218" stroke="#94a3b8" stroke-width="6"/>
+  <line x1="390" y1="122" x2="390" y2="218" stroke="#94a3b8" stroke-width="6"/>
+  <line x1="490" y1="108" x2="490" y2="218" stroke="#94a3b8" stroke-width="6"/>
+  <!-- Tilted Solar Array -->
+  <polygon points="120,152 510,98 525,114 135,168" fill="#1d4ed8" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="220" y1="138" x2="235" y2="154" stroke="#93c5fd" stroke-width="1.5"/>
+  <line x1="320" y1="124" x2="335" y2="140" stroke="#93c5fd" stroke-width="1.5"/>
+  <line x1="420" y1="110" x2="435" y2="126" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="112" y="285" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">RCC Roof • Elevated GI Structure (Usable Roof Space Underneath)</text>
+</svg>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:fragment="head(pageTitle, pageDesc)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | ' + #{brand.name}">Narmada Solar Homes</title>
+    <meta name="description" th:content="${pageDesc}">
+    <meta property="og:title" th:content="${pageTitle} + ' | ' + #{brand.name}">
+    <meta property="og:description" th:content="${pageDesc}">
+    <meta property="og:type" content="website">
+    <link rel="canonical" th:href="${baseUrl + currentPath}">
+    <link rel="stylesheet" th:href="@{/css/solar-theme.css}">
+    <script type="application/ld+json" th:utext="${localBusinessJsonLd}"></script>
+</head>
+<body>
+
+<header th:fragment="header" class="site-header">
+    <a href="#main-content" class="skip-link" th:text="${isHindi ? 'मुख्य सामग्री पर जाएं' : 'Skip to content'}">Skip to content</a>
+    <div class="container">
+        <nav class="nav-bar" aria-label="Main navigation">
+            <a th:href="@{/}" class="brand">
+                <img th:src="@{/images/narmada-logo.svg}" alt="Narmada Solar Homes" class="brand-logo">
+            </a>
+
+            <ul class="nav-links">
+                <li><a th:href="@{/}" th:classappend="${currentPath == '/'} ? 'active'" th:text="#{nav.home}">Home</a></li>
+                <li><a th:href="@{/plans}" th:classappend="${currentPath == '/plans'} ? 'active'" th:text="#{nav.plans}">Plans</a></li>
+                <li><a th:href="@{/calculator}" th:classappend="${currentPath == '/calculator'} ? 'active'" th:text="#{nav.calculator}">Calculator</a></li>
+                <li><a th:href="@{/how-it-works}" th:classappend="${currentPath == '/how-it-works'} ? 'active'" th:text="#{nav.howItWorks}">How It Works</a></li>
+                <li><a th:href="@{/eligibility}" th:classappend="${currentPath == '/eligibility'} ? 'active'" th:text="#{nav.eligibility}">Eligibility</a></li>
+                <li><a th:href="@{/track}" th:classappend="${currentPath == '/track'} ? 'active'" th:text="#{nav.track}">Track</a></li>
+                <li><a th:href="@{/about}" th:classappend="${currentPath == '/about'} ? 'active'" th:text="#{nav.about}">About</a></li>
+                <li><a th:href="@{/contact}" th:classappend="${currentPath == '/contact'} ? 'active'" th:text="#{nav.contact}">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a class="lang-pill"
+                   th:href="@{${currentPath}(lang=${toggleLang})}"
+                   th:text="${isHindi ? 'EN' : 'हिन्दी'}"
+                   th:aria-label="${isHindi ? 'Switch to English' : 'हिन्दी में बदलें'}">हिन्दी</a>
+                <a th:href="@{/enquiry}" class="btn btn-sun btn-sm" th:text="#{nav.cta}">Get free site visit</a>
+                <button type="button" id="mobileMenuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mobileDrawer">
+                    <span th:text="${isHindi ? 'मेनू' : 'Menu'}">Menu</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobileDrawer" class="mobile-drawer">
+            <a th:href="@{/}" th:text="#{nav.home}">Home</a>
+            <a th:href="@{/plans}" th:text="#{nav.plans}">Plans</a>
+            <a th:href="@{/calculator}" th:text="#{nav.calculator}">Calculator</a>
+            <a th:href="@{/how-it-works}" th:text="#{nav.howItWorks}">How It Works</a>
+            <a th:href="@{/eligibility}" th:text="#{nav.eligibility}">Eligibility & Docs</a>
+            <a th:href="@{/track}" th:text="#{nav.track}">Track Enquiry</a>
+            <a th:href="@{/about}" th:text="#{nav.about}">About</a>
+            <a th:href="@{/contact}" th:text="#{nav.contact}">Contact</a>
+            <a th:href="@{/privacy}" th:text="${isHindi ? 'गोपनीयता नीति' : 'Privacy Policy'}">Privacy Policy</a>
+        </div>
+    </div>
+</header>
+
+<div th:fragment="riverDivider" class="river-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 26" preserveAspectRatio="none">
+        <path d="M0 13 Q 150 2 300 13 T 600 13 T 900 13 T 1200 13"
+              fill="none" stroke="rgba(20, 184, 166, 0.35)" stroke-width="2"/>
+        <path class="river-wave" d="M0 13 Q 150 24 300 13 T 600 13 T 900 13 T 1200 13"
+              fill="none" stroke="#14b8a6" stroke-width="2"/>
+    </svg>
+</div>
+
+<!-- Shared Plan Cost Break-up Modal -->
+<div th:fragment="breakupModal" id="planBreakupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalPlanTitle" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <div>
+                <span id="modalPlanSizeBadge" class="badge">3 kW</span>
+                <h2 id="modalPlanTitle" style="margin:0.35rem 0 0;">Plan Break-up</h2>
+                <p style="margin:0.25rem 0 0; color:var(--text-soft); font-size:0.86rem;" th:text="#{disclaimer.indicativePrice}">
+                    Indicative price, final quote after site visit
+                </p>
+            </div>
+            <button type="button" id="closeBreakupModal" class="btn btn-ghost btn-sm" th:text="#{action.close}">Close</button>
+        </div>
+
+        <table class="breakup-table">
+            <tbody>
+            <tr><th scope="row" th:text="#{plans.breakup.panels}">Solar Panels</th><td id="modalPanels">—</td></tr>
+            <tr><th scope="row" th:text="#{plans.breakup.inverter}">Grid-Tied Inverter</th><td id="modalInverter">—</td></tr>
+            <tr><th scope="row" th:text="#{plans.breakup.structure}">Mounting Structure</th><td id="modalStructure">—</td></tr>
+            <tr><th scope="row" th:text="#{plans.breakup.wiring}">Wiring & Protection</th><td id="modalWiring">—</td></tr>
+            <tr><th scope="row" th:text="#{plans.breakup.installation}">Installation & Commissioning</th><td id="modalInstallation">—</td></tr>
+            <tr><th scope="row" th:text="#{plans.breakup.netMetering}">DISCOM Net Metering</th><td id="modalNetMetering">—</td></tr>
+            <tr><th scope="row" th:text="#{plans.breakup.warranty}">Warranty Summary</th><td id="modalWarranty">—</td></tr>
+            <tr><th scope="row" th:text="#{plans.beforeSubsidy}">Indicative Price Before Subsidy</th><td id="modalGrossPrice">—</td></tr>
+            <tr class="highlight"><th scope="row" th:text="#{plans.breakup.minusSubsidy}">Less: Central Subsidy</th><td id="modalSubsidy">—</td></tr>
+            <tr class="total"><th scope="row" th:text="#{plans.breakup.netPayable}">Estimated Net Cost</th><td id="modalNetCost">—</td></tr>
+            </tbody>
+        </table>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+            <small style="color:var(--text-soft);" th:text="#{disclaimer.rules}">Subsidy rules last checked: December 2026.</small>
+            <a th:href="@{/enquiry}" class="btn btn-sun btn-sm" th:text="#{plans.bookVisit}">Book free site visit</a>
+        </div>
+    </div>
+</div>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <div class="rules-banner">
+            <strong th:text="#{disclaimer.rules}">Subsidy rules last checked: December 2026. Confirm on pmsuryaghar.gov.in</strong>
+            <div style="margin-top:0.25rem; color:var(--text-muted);" th:text="#{disclaimer.notGovt}">
+                Independent rooftop solar installation service in Madhya Pradesh — not a government website.
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div>
+                <img th:src="@{/images/narmada-logo.svg}" alt="Narmada Solar Homes" style="height:42px; width:auto; margin-bottom:0.35rem;">
+                <p style="color:var(--text-muted); font-size:0.88rem; margin:0.25rem 0;">
+                    <strong th:text="${contact.contactPerson()}"></strong>
+                </p>
+                <p style="color:var(--text-soft); font-size:0.88rem; margin:0.3rem 0;"
+                   th:text="${isHindi ? contact.addressHi() : contact.addressEn()}"></p>
+                <p style="color:var(--text-soft); font-size:0.82rem; margin:0.2rem 0;">
+                    GST: <span th:text="${contact.gstNumber()}"></span><br>
+                    Vendor Reg: <span th:text="${contact.vendorRegNumber()}"></span>
+                </p>
+            </div>
+            <div>
+                <strong th:text="${isHindi ? 'त्वरित लिंक' : 'Quick Links'}">Quick Links</strong>
+                <ul style="list-style:none; padding:0; margin:0.45rem 0; display:grid; gap:0.3rem; font-size:0.92rem;">
+                    <li><a th:href="@{/plans}" th:text="#{nav.plans}">Plans</a></li>
+                    <li><a th:href="@{/calculator}" th:text="#{nav.calculator}">Subsidy Calculator</a></li>
+                    <li><a th:href="@{/eligibility}" th:text="#{nav.eligibility}">Eligibility & Documents</a></li>
+                    <li><a th:href="@{/enquiry}" th:text="#{nav.cta}">Get free site visit</a></li>
+                    <li><a th:href="@{/track}" th:text="#{nav.track}">Track Enquiry</a></li>
+                    <li><a th:href="@{/privacy}" th:text="${isHindi ? 'गोपनीयता नीति' : 'Privacy Policy'}">Privacy Policy</a></li>
+                    <li><a th:href="@{/admin/login}" th:text="#{nav.admin}">Admin</a></li>
+                </ul>
+            </div>
+            <div>
+                <strong th:text="${isHindi ? 'संपर्क एवं आधिकारिक संदर्भ' : 'Contact & Official Reference'}">Contact & Reference</strong>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin:0.45rem 0;">
+                    Phone: <a th:href="'tel:' + ${contact.phoneHref()}" th:text="${contact.phone()}"></a><br>
+                    Email: <a th:href="'mailto:' + ${contact.email()}" th:text="${contact.email()}"></a><br>
+                    <span th:text="#{home.highlight.portal}">Official portal: pmsuryaghar.gov.in | Helpline: 15555</span>
+                </p>
+                <p style="color:var(--text-soft); font-size:0.82rem; margin:0;" th:text="#{footer.rights}"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Always visible WhatsApp & Call buttons -->
+    <div class="floating-contact-bar" aria-label="Direct contact actions">
+        <a class="fab-btn fab-call" th:href="'tel:' + ${contact.phoneHref()}">
+            <span aria-hidden="true">☎</span>
+            <span th:text="#{action.call}">Call Now</span>
+        </a>
+        <a class="fab-btn fab-wa"
+           th:href="'https://wa.me/' + ${contact.whatsappDigits()} + '?text=Hello%20Narmada%20Solar%20Homes'"
+           target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">💬</span>
+            <span th:text="#{action.whatsapp}">WhatsApp</span>
+        </a>
+    </div>
+
+    <script th:src="@{/js/solar-system.js}" defer></script>
+</footer>
+
+</body>
+</html>

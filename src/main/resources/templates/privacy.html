@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(${isHindi ? 'गोपनीयता नीति' : 'Privacy Policy'}, #{brand.tagline})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container">
+    <section class="page-banner">
+        <span class="eyebrow" th:text="#{brand.name}">Narmada Solar Homes</span>
+        <h1 th:text="${isHindi ? 'गोपनीयता नीति' : 'Privacy Policy'}">Privacy Policy</h1>
+    </section>
+
+    <section class="card" style="margin-bottom:2.5rem;">
+        <h2 th:text="${isHindi ? 'हम कौन-सी जानकारी लेते हैं' : 'Information We Collect Online'}">Information Collected</h2>
+        <p style="color:var(--text-muted);"
+           th:text="${isHindi ? 'हम अपनी वेबसाइट पर केवल आपका नाम, मोबाइल नंबर, शहर/गाँव, जिला, पिनकोड, अनुमानित बिजली बिल, छत का प्रकार, पसंदीदा विज़िट तारीख और संदेश लेते हैं ताकि हमारी टीम आपसे साइट विज़िट के लिए संपर्क कर सके।' : 'Online, we only collect your name, mobile number, village/city, district, pincode, approximate monthly electricity bill, roof type, preferred visit date, and optional message so our team can schedule your rooftop site visit.'}"></p>
+
+        <h2 th:text="${isHindi ? 'हम आधार या बैंक विवरण ऑनलाइन नहीं लेते' : 'No Online Collection of Aadhaar or Bank Details'}">Sensitive Data Policy</h2>
+        <p style="color:var(--text-muted);"
+           th:text="${isHindi ? 'हम इस वेबसाइट पर कभी भी आधार नंबर, बैंक पासबुक, खाता संख्या या ओटीपी नहीं मांगते। पीएम सूर्य घर सब्सिडी प्रक्रिया के लिए आवश्यक दस्तावेज़ केवल साइट विज़िट के दौरान देखे जाते हैं और आधिकारिक राष्ट्रीय पोर्टल (pmsuryaghar.gov.in) पर उपयोग किए जाते हैं।' : 'We never collect Aadhaar numbers, bank account numbers, passbook images, or OTPs on this website. Required verification documents are reviewed in person during the site visit solely for official portal submission on pmsuryaghar.gov.in.'}"></p>
+
+        <h2 th:text="${isHindi ? 'डेटा का उपयोग एवं संपर्क' : 'Data Usage & Contact'}">Data Usage</h2>
+        <p style="color:var(--text-muted);"
+           th:text="${isHindi ? 'आपकी जानकारी किसी तीसरे पक्ष को बेची नहीं जाती। पूछताछ रिकॉर्ड हटाने या अपडेट करने के लिए संपर्क ईमेल पर लिखें: ' + contact.email() : 'Your enquiry details are never sold to third-party marketers. To update or remove your enquiry record, contact us at ' + contact.email() + '.'}"></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

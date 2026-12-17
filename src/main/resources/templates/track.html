@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(#{track.title}, #{track.subtitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container">
+    <section class="page-banner">
+        <span class="eyebrow" th:text="#{brand.name}">Narmada Solar Homes</span>
+        <h1 th:text="#{track.title}">Track Your Enquiry</h1>
+        <p class="lead" th:text="#{track.subtitle}">Subtitle</p>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:2.5rem;">
+        <form th:action="@{/track}" method="post" class="card">
+            <div th:if="${rateLimited}" class="alert alert-warn"
+                 th:text="${isHindi ? 'बहुत अधिक प्रयास किए गए। कृपया कुछ मिनट बाद पुनः प्रयास करें।' : 'Too many lookup attempts. Please wait a few minutes and try again.'}"></div>
+
+            <div class="form-group">
+                <label for="trackRef" class="form-label" th:text="#{enquiry.refLabel}">Reference Number</label>
+                <input id="trackRef" name="ref" type="text" class="form-control"
+                       th:value="${refInput}" placeholder="e.g. NSH-20261218-1234" required>
+            </div>
+
+            <div class="form-group">
+                <label for="trackMobile" class="form-label" th:text="${isHindi ? 'पंजीकृत मोबाइल नंबर' : 'Registered Mobile Number'}">Mobile Number</label>
+                <input id="trackMobile" name="mobile" type="tel" class="form-control"
+                       th:value="${mobileInput}" placeholder="10-digit mobile" required>
+            </div>
+
+            <button type="submit" class="btn btn-sun" style="width:100%;"
+                    th:text="${isHindi ? 'स्थिति जांचें' : 'Check Status'}">Check Status</button>
+        </form>
+
+        <div class="card">
+            <div th:if="${notFound}" class="alert alert-error" th:text="#{track.notFound}">Not found</div>
+
+            <div th:if="${enquiry == null and !notFound}">
+                <h2 th:text="${isHindi ? '9-चरणीय ट्रैकिंग' : 'Live Stage Tracking'}">Tracking</h2>
+                <p style="color:var(--text-muted);"
+                   th:text="${isHindi ? 'अपना रेफरेंस नंबर (जैसे NSH-...) और मोबाइल नंबर डालकर अपनी साइट विज़िट, पोर्टल आवेदन, इंस्टॉलेशन, नेट मीटर और सब्सिडी स्थिति देखें।' : 'Enter your reference number and registered mobile number to check site visit scheduling, portal application, installation, net meter, and subsidy payout status.'}"></p>
+            </div>
+
+            <div th:if="${enquiry != null}">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                    <strong style="color:var(--sun-gold);" th:text="${enquiry.referenceNumber}">NSH-1234</strong>
+                    <span class="badge badge-teal" th:text="${enquiry.status.label(isHindi)}">New</span>
+                </div>
+
+                <p style="color:var(--text-muted); margin:0.7rem 0 0.3rem;">
+                    <strong th:text="${enquiry.customerName}">Customer</strong> —
+                    <span th:text="${enquiry.cityOrVillage + ', ' + enquiry.district}">Location</span>
+                </p>
+                <p th:if="${enquiry.scheduledVisitDate != null}" style="color:#5eead4; margin:0.25rem 0;">
+                    <strong th:text="${isHindi ? 'निर्धारित साइट विज़िट तारीख' : 'Scheduled Site Visit Date'}">Visit Date</strong>:
+                    <span th:text="${enquiry.scheduledVisitDate}">2026-12-20</span>
+                </p>
+
+                <div class="track-timeline">
+                    <div class="track-step" th:classappend="${enquiry.status.stepIndex() > 0 ? 'done' : 'current'}">
+                        <span class="track-dot">1</span>
+                        <span th:text="${isHindi ? 'पूछताछ व संपर्क' : 'Enquiry & Contact'}">Enquiry</span>
+                    </div>
+                    <div class="track-step" th:classappend="${enquiry.status.stepIndex() > 1 ? 'done' : (enquiry.status.stepIndex() == 1 ? 'current' : '')}">
+                        <span class="track-dot">2</span>
+                        <span th:text="${isHindi ? 'साइट विज़िट तय / पूर्ण' : 'Site Visit Scheduled'}">Site Visit</span>
+                    </div>
+                    <div class="track-step" th:classappend="${enquiry.status.stepIndex() > 2 ? 'done' : (enquiry.status.stepIndex() == 2 ? 'current' : '')}">
+                        <span class="track-dot">3</span>
+                        <span th:text="${isHindi ? 'दस्तावेज़ व पोर्टल आवेदन' : 'Documents & Portal Applied'}">Portal Applied</span>
+                    </div>
+                    <div class="track-step" th:classappend="${enquiry.status.stepIndex() > 3 ? 'done' : (enquiry.status.stepIndex() == 3 ? 'current' : '')}">
+                        <span class="track-dot">4</span>
+                        <span th:text="${isHindi ? 'सोलर इंस्टॉलेशन पूर्ण' : 'Solar System Installed'}">Installed</span>
+                    </div>
+                    <div class="track-step" th:classappend="${enquiry.status.stepIndex() > 4 ? 'done' : (enquiry.status.stepIndex() == 4 ? 'current' : '')}">
+                        <span class="track-dot">5</span>
+                        <span th:text="${isHindi ? 'डिस्कॉम नेट मीटर चालू' : 'DISCOM Net Meter Done'}">Net Meter</span>
+                    </div>
+                    <div class="track-step" th:classappend="${enquiry.status.stepIndex() > 5 ? 'done' : (enquiry.status.stepIndex() == 5 ? 'current' : '')}">
+                        <span class="track-dot">6</span>
+                        <span th:text="${isHindi ? 'बैंक खाते में सब्सिडी प्राप्त' : 'Subsidy Received in Bank'}">Subsidy</span>
+                    </div>
+                    <div class="track-step" th:classappend="${enquiry.status.stepIndex() >= 6 ? 'current' : ''}">
+                        <span class="track-dot">7</span>
+                        <span th:text="${isHindi ? 'प्रक्रिया पूर्ण / नियमित सेवा' : 'Closed / Ongoing AMC Support'}">Closed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

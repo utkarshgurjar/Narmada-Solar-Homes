@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/narmadasolar;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  thymeleaf:
+    cache: false
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  admin:
+    # Local development default password when ADMIN_PASSWORD / ADMIN_PASSWORD_HASH are unset
+    password: ${ADMIN_PASSWORD:NarmadaAdmin@2026}

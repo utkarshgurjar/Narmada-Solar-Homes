@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang}">
+<head th:replace="~{fragments/layout :: head(#{nav.home}, #{hero.subtitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content">
+    <section class="container hero-grid">
+        <div>
+            <span class="eyebrow" th:text="#{hero.eyebrow}">PM Surya Ghar Guidance</span>
+            <h1 th:text="#{hero.title}">Bring the Sun to Your Rooftop Across Madhya Pradesh</h1>
+            <p class="lead" th:text="#{hero.subtitle}">Submit one enquiry...</p>
+
+            <div class="hero-cta-row">
+                <a th:href="@{/enquiry}" class="btn btn-sun" th:text="#{hero.primaryCta}">Get free site visit</a>
+                <a th:href="@{/calculator}" class="btn btn-teal" th:text="#{hero.secondaryCta}">Calculate my subsidy</a>
+            </div>
+
+            <p style="font-size:0.9rem; color:var(--text-soft); margin:0.5rem 0;" th:text="#{hero.orbitHint}">
+                Click any orbiting planet (1 kW – 5 kW) to inspect its indicative price, central subsidy &amp; cost break-up.
+            </p>
+            <p style="font-size:0.84rem; color:#fde68a; margin:0.5rem 0 0;" th:text="#{disclaimer.upTo300}">
+                Up to 300 free units/month advertised by the scheme (not guaranteed).
+            </p>
+        </div>
+
+        <!-- Desktop Orbit Stage -->
+        <div>
+            <div class="solar-orbit-desktop" role="region" aria-label="Rooftop Solar System Size Orbit">
+                <div class="orbit-ring orbit-ring-1"></div>
+                <div class="orbit-ring orbit-ring-2"></div>
+                <div class="orbit-ring orbit-ring-3"></div>
+                <div class="orbit-ring orbit-ring-4"></div>
+                <div class="orbit-ring orbit-ring-5"></div>
+
+                <div class="orbit-sun-core">
+                    <span>SOLAR</span>
+                    <span th:text="${isHindi ? '1–5 kW' : '1–5 kW'}">1–5 kW</span>
+                </div>
+
+                <button th:each="dto, iter : ${plans}"
+                        type="button"
+                        class="planet-btn"
+                        th:classappend="'planet-pos-' + ${iter.index + 1}"
+                        data-plan-trigger="true"
+                        th:data-plan-kw="${dto.plan().sizeKw}"
+                        th:data-plan-name="${dto.displayName(isHindi)}"
+                        th:data-gross="${dto.grossFormatted()}"
+                        th:data-subsidy="${dto.subsidyFormatted()}"
+                        th:data-net="${dto.netFormatted()}"
+                        th:data-panels="${dto.panelsFormatted()}"
+                        th:data-inverter="${dto.inverterFormatted()}"
+                        th:data-structure="${dto.structureFormatted()}"
+                        th:data-wiring="${dto.wiringFormatted()}"
+                        th:data-installation="${dto.installationFormatted()}"
+                        th:data-net-metering="${dto.netMeteringFormatted()}"
+                        th:data-warranty="${dto.displayWarranty(isHindi)}"
+                        th:data-fallback="#{disclaimer.sharedAfterVisit}">
+                    <span class="planet-kw" th:text="${dto.plan().sizeKw} + ' kW'">3 kW</span>
+                    <span class="planet-price" th:text="${dto.grossFormatted()}">₹1,90,000</span>
+                </button>
+            </div>
+
+            <!-- Mobile Swipeable Orbit Fallback -->
+            <div class="solar-orbit-mobile" role="region" aria-label="Swipeable solar plans">
+                <div th:each="dto : ${plans}" class="orbit-mobile-card">
+                    <span class="badge" th:text="${dto.plan().sizeKw} + ' kW'">3 kW</span>
+                    <h3 style="margin:0.45rem 0 0.25rem;" th:text="${dto.displayName(isHindi)}">Plan</h3>
+                    <div style="font-size:0.9rem; color:var(--text-muted);">
+                        <span th:text="#{plans.beforeSubsidy}">Price</span>:
+                        <strong th:text="${dto.grossFormatted()}">₹1,90,000</strong><br>
+                        <span th:text="#{plans.centralSubsidy}">Subsidy</span>:
+                        <strong style="color:#5eead4;" th:text="${dto.subsidyFormatted()}">₹78,000</strong>
+                    </div>
+                    <button type="button"
+                            class="btn btn-teal btn-sm"
+                            style="margin-top:0.75rem; width:100%;"
+                            data-plan-trigger="true"
+                            th:data-plan-kw="${dto.plan().sizeKw}"
+                            th:data-plan-name="${dto.displayName(isHindi)}"
+                            th:data-gross="${dto.grossFormatted()}"
+                            th:data-subsidy="${dto.subsidyFormatted()}"
+                            th:data-net="${dto.netFormatted()}"
+                            th:data-panels="${dto.panelsFormatted()}"
+                            th:data-inverter="${dto.inverterFormatted()}"
+                            th:data-structure="${dto.structureFormatted()}"
+                            th:data-wiring="${dto.wiringFormatted()}"
+                            th:data-installation="${dto.installationFormatted()}"
+                            th:data-net-metering="${dto.netMeteringFormatted()}"
+                            th:data-warranty="${dto.displayWarranty(isHindi)}"
+                            th:data-fallback="#{disclaimer.sharedAfterVisit}"
+                            th:text="#{plans.viewBreakup}">View full cost break-up</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: riverDivider}"></div>
+
+    <!-- Pamphlet-aligned Benefits & Service Corridor -->
+    <section class="section container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.1rem;">
+            <div>
+                <span class="eyebrow" th:text="${isHindi ? 'आपका पूरा सोलर पार्टनर — गंजबासौदा, विदिशा, भोपाल व नर्मदापुरम' : 'Your Complete Solar Partner — Ganjbasoda, Vidisha, Bhopal & Narmadapuram'}">Service Areas</span>
+                <h2 style="margin-bottom:0;" th:text="${isHindi ? 'सोलर रूफटॉप लगाने के फायदे और हमारी सेवाएं' : 'Why Homeowners Choose Rooftop Solar with Us'}">Benefits</h2>
+            </div>
+            <span class="badge badge-teal" th:text="${isHindi ? 'इंस्टॉलेशन के बाद AMC सर्विस व सपोर्ट' : 'Post-Installation AMC & Ongoing Support'}">AMC Support</span>
+        </div>
+
+        <div class="benefit-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon" aria-hidden="true">₹</div>
+                <strong th:text="${isHindi ? 'बिजली बिल में बचत' : 'Electricity Bill Savings'}">Bill Savings</strong>
+                <p style="margin:0.3rem 0 0; font-size:0.88rem; color:var(--text-soft);"
+                   th:text="${isHindi ? 'दिन के समय सौर ऊर्जा और नेट मीटरिंग से मासिक बिल में कमी।' : 'Offset daytime power use and benefit from DISCOM net metering.'}"></p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon" aria-hidden="true">🌿</div>
+                <strong th:text="${isHindi ? 'स्वच्छ और हरित ऊर्जा' : 'Clean & Green Energy'}">Clean Energy</strong>
+                <p style="margin:0.3rem 0 0; font-size:0.88rem; color:var(--text-soft);"
+                   th:text="${isHindi ? 'अपने घर को बनाएं ऊर्जा आत्मनिर्भर और पर्यावरण अनुकूल।' : 'Make your home energy-reliant with clean rooftop power.'}"></p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon" aria-hidden="true">🏛</div>
+                <strong th:text="${isHindi ? 'केंद्रीय सब्सिडी मार्गदर्शन' : 'Central Subsidy Guidance'}">Subsidy Support</strong>
+                <p style="margin:0.3rem 0 0; font-size:0.88rem; color:var(--text-soft);"
+                   th:text="${isHindi ? 'पीएम सूर्य घर पोर्टल पंजीकरण व डिस्कॉम दस्तावेज़ प्रक्रिया में पूर्ण सहायता।' : 'Full paperwork assistance on pmsuryaghar.gov.in (up to ₹78,000 central subsidy).'}"></p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon" aria-hidden="true">☀</div>
+                <strong th:text="${isHindi ? 'दीर्घकालिक टिकाऊ समाधान' : 'Durable Long-Term Solution'}">Long-Term Value</strong>
+                <p style="margin:0.3rem 0 0; font-size:0.88rem; color:var(--text-soft);"
+                   th:text="${isHindi ? 'घरेलू रूफटॉप के साथ-साथ कमर्शियल और इंडस्ट्रियल सोलर प्रोजेक्ट्स।' : 'Residential rooftop systems alongside commercial & industrial solar projects.'}"></p>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: riverDivider}"></div>
+
+    <!-- Subsidy Highlight Section -->
+    <section class="section container">
+        <div class="grid-2">
+            <div class="card">
+                <span class="badge badge-teal" th:text="${isHindi ? 'पीएम सूर्य घर: मुफ्त बिजली योजना' : 'PM Surya Ghar: Muft Bijli Yojana'}">Scheme</span>
+                <h2 style="margin-top:0.65rem;" th:text="#{home.highlight.title}">Central Subsidy Snapshot</h2>
+                <p style="color:var(--sun-gold); font-weight:700;" th:text="#{home.highlight.formula}"></p>
+                <p style="color:var(--text-muted);" th:text="#{home.highlight.payout}"></p>
+                <ul style="color:var(--text-muted); padding-left:1.15rem; margin:0.75rem 0;">
+                    <li th:text="#{home.highlight.mpNote}"></li>
+                    <li th:text="#{home.highlight.rwa}"></li>
+                    <li>
+                        <a href="https://pmsuryaghar.gov.in" target="_blank" rel="noopener noreferrer">https://pmsuryaghar.gov.in</a>
+                        (<span th:text="${isHindi ? 'हेल्पलाइन: 15555' : 'Helpline: 15555'}"></span>)
+                    </li>
+                </ul>
+                <div style="margin-top:1rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
+                    <a th:href="@{/plans}" class="btn btn-sun btn-sm" th:text="#{nav.plans}">Explore Plans</a>
+                    <a th:href="@{/eligibility}" class="btn btn-ghost btn-sm" th:text="#{nav.eligibility}">Eligibility &amp; Docs</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 th:text="${isHindi ? 'केंद्रीय सब्सिडी तालिका (व्यक्तिगत घर)' : 'Central Subsidy Table (Individual Homes)'}">Subsidy Table</h3>
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th th:text="${isHindi ? 'क्षमता' : 'System'}">System</th>
+                        <th th:text="${isHindi ? 'केंद्रीय सब्सिडी' : 'Central Subsidy'}">Central Subsidy</th>
+                        <th th:text="${isHindi ? 'छत क्षेत्र (लगभग)' : 'Approx. Roof Space'}">Roof Space</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>1 kW</td><td>₹30,000</td><td>~10 sq m</td></tr>
+                    <tr><td>2 kW</td><td>₹60,000</td><td>~20 sq m</td></tr>
+                    <tr><td>3 kW</td><td>₹78,000</td><td>~30 sq m</td></tr>
+                    <tr><td>4 kW, 5 kW+</td><td>₹78,000 (Max)</td><td>~40–50+ sq m</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size:0.84rem; color:var(--text-soft); margin:0.75rem 0 0;" th:text="#{disclaimer.rules}"></p>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: riverDivider}"></div>
+
+    <!-- Gallery / Illustrative Concepts -->
+    <section class="section container" th:if="${!galleryItems.isEmpty()}">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem;">
+            <div>
+                <span class="eyebrow" th:text="${isHindi ? 'मध्य प्रदेश में सोलर सेटअप' : 'Madhya Pradesh Rooftop Setups'}">Setups</span>
+                <h2 style="margin-bottom:0;" th:text="${isHindi ? 'इंस्टॉलेशन संरचना व लेआउट' : 'Typical Rooftop Layouts'}">Layouts</h2>
+            </div>
+            <a th:href="@{/how-it-works}" class="btn btn-teal btn-sm" th:text="#{nav.howItWorks}">How It Works</a>
+        </div>
+
+        <div class="grid-3">
+            <article th:each="item : ${galleryItems}" class="card">
+                <img th:src="@{${item.imageUrl}}" th:alt="${isHindi ? item.titleHi : item.titleEn}" class="gallery-img" loading="lazy">
+                <div style="margin-top:0.75rem;">
+                    <span class="badge badge-teal" th:text="${item.locationDistrict + (item.systemKw != null ? ' • ' + item.systemKw + ' kW' : '')}">Bhopal</span>
+                    <h3 style="margin:0.45rem 0 0.25rem; font-size:1.05rem;" th:text="${isHindi ? item.titleHi : item.titleEn}">Title</h3>
+                    <p style="color:var(--text-soft); font-size:0.9rem; margin:0;" th:text="${isHindi ? item.captionHi : item.captionEn}">Caption</p>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/layout :: breakupModal}"></div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
