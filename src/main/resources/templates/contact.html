@@ -35,8 +35,12 @@
                 <span th:text="${isHindi ? contact.serviceHoursHi() : contact.serviceHoursEn()}"></span>
             </p>
             <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
-                <a class="btn btn-sun btn-sm" th:href="'tel:' + ${contact.phoneHref()}" th:text="#{action.call}">Call Now</a>
-                <a class="btn btn-teal btn-sm" th:href="'https://wa.me/' + ${contact.whatsappDigits()}" target="_blank" rel="noopener noreferrer" th:text="#{action.whatsapp}">WhatsApp</a>
+                <a class="btn btn-sun btn-sm" th:href="'tel:' + ${contact.phoneHref()}"
+                   th:text="#{action.call} + ': ' + ${contact.phone()}">Call Now: +91 95214 08939</a>
+                <a class="btn btn-teal btn-sm"
+                   th:href="'https://wa.me/' + ${contact.whatsappDigits()} + '?text=Hello%20Narmada%20Solar%20Homes'"
+                   target="_blank" rel="noopener noreferrer"
+                   th:text="#{action.whatsapp} + ': ' + ${contact.phone()}">WhatsApp: +91 95214 08939</a>
             </div>
         </div>
 

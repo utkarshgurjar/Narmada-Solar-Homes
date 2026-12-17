@@ -150,17 +150,17 @@
         </div>
     </div>
 
-    <!-- Always visible WhatsApp & Call buttons -->
+    <!-- Always visible WhatsApp & Call buttons with number -->
     <div class="floating-contact-bar" aria-label="Direct contact actions">
         <a class="fab-btn fab-call" th:href="'tel:' + ${contact.phoneHref()}">
             <span aria-hidden="true">☎</span>
-            <span th:text="#{action.call}">Call Now</span>
+            <span th:text="#{action.call} + ': ' + ${contact.phone()}">Call Now: +91 95214 08939</span>
         </a>
         <a class="fab-btn fab-wa"
            th:href="'https://wa.me/' + ${contact.whatsappDigits()} + '?text=Hello%20Narmada%20Solar%20Homes'"
            target="_blank" rel="noopener noreferrer">
             <span aria-hidden="true">💬</span>
-            <span th:text="#{action.whatsapp}">WhatsApp</span>
+            <span th:text="#{action.whatsapp} + ': ' + ${contact.phone()}">WhatsApp: +91 95214 08939</span>
         </a>
     </div>
 
