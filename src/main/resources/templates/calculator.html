@@ -22,8 +22,11 @@
         <!-- Left: Inputs & Sun Dial Slider -->
         <form th:action="@{/calculator}" method="get" class="card">
             <div class="sun-dial-stage" style="margin-bottom:1.15rem;">
-                <div id="sunDialOrb" class="sun-dial-orb" style="width:110px; height:110px;">
-                    <span id="sunDialKwText" th:text="${result.selectedKw()} + ' kW'">3 kW</span>
+                <div class="sun-dial-orb-wrap">
+                    <div class="sun-dial-corona" aria-hidden="true"></div>
+                    <div id="sunDialOrb" class="sun-dial-orb" style="width:110px; height:110px;">
+                        <span id="sunDialKwText" th:text="${result.selectedKw()} + ' kW'">3 kW</span>
+                    </div>
                 </div>
                 <label for="calcSizeInput" class="form-label" style="text-align:center;" th:text="#{calc.input.size}">System Size (Sun Dial)</label>
                 <input id="calcSizeInput" name="size" type="range" min="1" max="10" step="1"
