@@ -111,4 +111,48 @@ class Phase4AdminAndSeoTest {
                 .andExpect(content().string(containsString("/plans")))
                 .andExpect(content().string(containsString("/calculator")));
     }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void adminCanManageFaqsAndGalleryAndHindiPagesRender() throws Exception {
+        mockMvc.perform(post("/admin/faqs")
+                        .with(csrf())
+                        .param("questionEn", "Test FAQ Question?")
+                        .param("questionHi", "परीक्षण प्रश्न?")
+                        .param("answerEn", "Test FAQ Answer.")
+                        .param("answerHi", "परीक्षण उत्तर।")
+                        .param("category", "GENERAL")
+                        .param("displayOrder", "99")
+                        .param("active", "true"))
+                .andExpect(status().is3xxRedirection());
+
+        mockMvc.perform(get("/eligibility"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Test FAQ Question?")));
+
+        mockMvc.perform(post("/admin/gallery")
+                        .with(csrf())
+                        .param("titleEn", "Test Rooftop Array")
+                        .param("titleHi", "परीक्षण छत सेटअप")
+                        .param("captionEn", "Ganjbasoda sample layout")
+                        .param("captionHi", "गंजबासौदा उदाहरण लेआउट")
+                        .param("locationDistrict", "Vidisha")
+                        .param("systemKw", "3")
+                        .param("imageUrl", "/images/gallery-rcc.svg")
+                        .param("displayOrder", "99")
+                        .param("active", "true"))
+                .andExpect(status().is3xxRedirection());
+
+        mockMvc.perform(get("/about"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Test Rooftop Array")));
+
+        mockMvc.perform(get("/calculator").param("lang", "hi"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("सोलर सब्सिडी")));
+
+        mockMvc.perform(get("/enquiry").param("lang", "hi"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("मुफ्त साइट विज़िट")));
+    }
 }
