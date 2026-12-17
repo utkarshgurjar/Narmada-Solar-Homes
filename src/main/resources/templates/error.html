@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${currentLang ?: 'en'}">
+<head th:replace="~{fragments/layout :: head(${status != null ? 'Error ' + status : 'Page Not Found'}, 'Narmada Solar Homes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" class="container section" style="min-height:55vh; display:grid; place-items:center;">
+    <div class="card" style="max-width:560px; text-align:center;">
+        <span class="badge" th:text="${status != null ? 'Status ' + status : 'Oops'}">404</span>
+        <h1 style="margin-top:0.8rem; font-size:1.9rem;"
+            th:text="${isHindi ? 'यह पृष्ठ उपलब्ध नहीं है या कोई त्रुटि हुई' : 'We could not open that page'}">Page Not Found</h1>
+        <p style="color:var(--text-muted);"
+           th:text="${isHindi ? 'कृपया होम पेज पर लौटें या मुफ्त साइट विज़िट के लिए पूछताछ सबमिट करें।' : 'Return to the home page, check our solar plans, or submit a free site visit enquiry.'}"></p>
+        <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; margin-top:1.25rem;">
+            <a th:href="@{/}" class="btn btn-sun btn-sm" th:text="#{nav.home}">Home</a>
+            <a th:href="@{/plans}" class="btn btn-teal btn-sm" th:text="#{nav.plans}">Plans</a>
+            <a th:href="@{/enquiry}" class="btn btn-ghost btn-sm" th:text="#{nav.cta}">Get free site visit</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

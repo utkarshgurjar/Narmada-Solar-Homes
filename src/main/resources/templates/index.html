@@ -175,7 +175,8 @@
                 <!-- Sun -->
                 <circle cx="80" cy="72" r="44" fill="rgba(253,184,19,0.18)"/>
                 <circle cx="80" cy="72" r="28" fill="url(#flowSunGrad)"/>
-                <text x="80" y="138" text-anchor="middle" fill="#fde047" font-size="13" font-weight="700">1. Sunlight</text>
+                <text x="80" y="138" text-anchor="middle" fill="#fde047" font-size="13" font-weight="700"
+                      th:text="${isHindi ? '1. सूर्य की किरणें' : '1. Sunlight'}">1. Sunlight</text>
 
                 <!-- Sun to Roof Panels Photon Stream -->
                 <line x1="114" y1="72" x2="255" y2="72" stroke="#fdb813" stroke-width="3" class="flow-dash-sun"/>
@@ -184,7 +185,8 @@
                 <polygon points="265,78 330,40 395,78" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
                 <rect x="280" y="78" width="100" height="40" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
                 <line x1="295" y1="59" x2="365" y2="59" stroke="#93c5fd" stroke-width="1.5"/>
-                <text x="330" y="142" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">2. Rooftop Panels (kW)</text>
+                <text x="330" y="142" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700"
+                      th:text="${isHindi ? '2. रूफटॉप पैनल (kW)' : '2. Rooftop Panels (kW)'}">2. Rooftop Panels (kW)</text>
 
                 <!-- Panels to Inverter -->
                 <line x1="402" y1="72" x2="520" y2="72" stroke="#f97316" stroke-width="3" class="flow-dash-sun"/>
@@ -192,7 +194,8 @@
                 <!-- Inverter -->
                 <rect x="528" y="42" width="96" height="62" rx="10" fill="#0f172a" stroke="#fdb813" stroke-width="2"/>
                 <text x="576" y="77" text-anchor="middle" fill="#fde047" font-size="13" font-weight="800">INVERTER</text>
-                <text x="576" y="138" text-anchor="middle" fill="#fdba74" font-size="13" font-weight="700">3. AC Power</text>
+                <text x="576" y="138" text-anchor="middle" fill="#fdba74" font-size="13" font-weight="700"
+                      th:text="${isHindi ? '3. एसी बिजली' : '3. AC Power'}">3. AC Power</text>
 
                 <!-- Inverter to Net Meter -->
                 <line x1="628" y1="72" x2="742" y2="72" stroke="#14b8a6" stroke-width="3" class="flow-dash-grid"/>
@@ -201,7 +204,8 @@
                 <circle cx="792" cy="72" r="34" fill="rgba(20,184,166,0.16)" stroke="#2dd4bf" stroke-width="2"/>
                 <text x="792" y="69" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800">NET</text>
                 <text x="792" y="84" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800">METER</text>
-                <text x="792" y="138" text-anchor="middle" fill="#5eead4" font-size="13" font-weight="700">4. Bill Savings</text>
+                <text x="792" y="138" text-anchor="middle" fill="#5eead4" font-size="13" font-weight="700"
+                      th:text="${isHindi ? '4. बिल में बचत' : '4. Bill Savings'}">4. Bill Savings</text>
             </svg>
         </div>
     </section>
