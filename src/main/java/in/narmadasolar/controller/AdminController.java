@@ -67,8 +67,19 @@ public class AdminController {
         String cleanSearch = (search == null || search.isBlank()) ? null : search.trim();
 
         List<Enquiry> enquiries = enquiryRepository.searchEnquiries(status, cleanDistrict, cleanSearch);
+        List<Enquiry> allEnquiries = enquiryRepository.findAll();
+        long newCount = allEnquiries.stream().filter(e -> e.getStatus() == EnquiryStatus.NEW).count();
+        long visitCount = allEnquiries.stream().filter(e -> e.getStatus() == EnquiryStatus.VISIT_SCHEDULED).count();
+        long completedCount = allEnquiries.stream().filter(e ->
+                e.getStatus() == EnquiryStatus.INSTALLED
+                        || e.getStatus() == EnquiryStatus.NET_METER_DONE
+                        || e.getStatus() == EnquiryStatus.SUBSIDY_RECEIVED).count();
 
         model.addAttribute("enquiries", enquiries);
+        model.addAttribute("totalCount", allEnquiries.size());
+        model.addAttribute("newCount", newCount);
+        model.addAttribute("visitCount", visitCount);
+        model.addAttribute("completedCount", completedCount);
         model.addAttribute("statuses", EnquiryStatus.values());
         model.addAttribute("districts", enquiryRepository.findDistinctDistricts());
         model.addAttribute("selectedStatus", status);
