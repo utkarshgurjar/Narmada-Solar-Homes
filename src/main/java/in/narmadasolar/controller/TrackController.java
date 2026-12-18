@@ -27,10 +27,28 @@ public class TrackController {
     public String showTracker(
             @RequestParam(required = false) String ref,
             @RequestParam(required = false) String mobile,
+            HttpServletRequest request,
             Model model
     ) {
-        model.addAttribute("refInput", ref != null ? ref : "");
-        model.addAttribute("mobileInput", mobile != null ? mobile : "");
+        String cleanRef = ref != null ? ref.trim() : "";
+        String cleanMobile = mobile != null ? mobile.trim() : "";
+        model.addAttribute("refInput", cleanRef);
+        model.addAttribute("mobileInput", cleanMobile);
+        model.addAttribute("notFound", false);
+        model.addAttribute("rateLimited", false);
+
+        if (!cleanRef.isEmpty() && !cleanMobile.isEmpty()) {
+            if (!rateLimiterService.allowTrack(extractClientIp(request))) {
+                model.addAttribute("rateLimited", true);
+                return "track";
+            }
+            Optional<Enquiry> found = enquiryService.track(cleanRef, cleanMobile);
+            if (found.isPresent()) {
+                model.addAttribute("enquiry", found.get());
+            } else {
+                model.addAttribute("notFound", true);
+            }
+        }
         return "track";
     }
 
@@ -43,6 +61,8 @@ public class TrackController {
     ) {
         model.addAttribute("refInput", ref.trim());
         model.addAttribute("mobileInput", mobile.trim());
+        model.addAttribute("notFound", false);
+        model.addAttribute("rateLimited", false);
 
         String ip = extractClientIp(request);
         if (!rateLimiterService.allowTrack(ip)) {

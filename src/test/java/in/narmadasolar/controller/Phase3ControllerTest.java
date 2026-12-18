@@ -22,6 +22,17 @@ class Phase3ControllerTest {
     private MockMvc mockMvc;
 
     @Test
+    void getTrackAndEnquiryPagesRenderCleanly() throws Exception {
+        mockMvc.perform(get("/enquiry"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Get Your Free Site Visit")));
+
+        mockMvc.perform(get("/track"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Track Your Enquiry")));
+    }
+
+    @Test
     void calculatorRendersEstimateForParams() throws Exception {
         mockMvc.perform(get("/calculator")
                         .param("bill", "2500")

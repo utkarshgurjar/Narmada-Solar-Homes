@@ -35,7 +35,7 @@
         <div class="card">
             <div th:if="${notFound}" class="alert alert-error" th:text="#{track.notFound}">Not found</div>
 
-            <div th:if="${enquiry == null and !notFound}">
+            <div th:if="${enquiry == null and notFound != true}">
                 <h2 th:text="${isHindi ? '9-चरणीय ट्रैकिंग' : 'Live Stage Tracking'}">Tracking</h2>
                 <p style="color:var(--text-muted);"
                    th:text="${isHindi ? 'अपना रेफरेंस नंबर (जैसे NSH-...) और मोबाइल नंबर डालकर अपनी साइट विज़िट, पोर्टल आवेदन, इंस्टॉलेशन, नेट मीटर और सब्सिडी स्थिति देखें।' : 'Enter your reference number and registered mobile number to check site visit scheduling, portal application, installation, net meter, and subsidy payout status.'}"></p>
