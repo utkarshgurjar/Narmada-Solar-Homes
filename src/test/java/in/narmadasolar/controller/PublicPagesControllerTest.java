@@ -50,5 +50,9 @@ class PublicPagesControllerTest {
 
         mockMvc.perform(get("/images/icon-512.png"))
                 .andExpect(status().isOk());
+
+        mockMvc.perform(get("/.well-known/assetlinks.json"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("com.onrender.narmada_solar_homes_4.twa")));
     }
 }

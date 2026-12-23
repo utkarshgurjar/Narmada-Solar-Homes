@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.narmada_solar_homes_4.twa",
+        "sha256_cert_fingerprints": ["6C:0D:FC:A6:00:ED:72:D8:37:33:BD:71:EA:15:45:F5:9A:87:53:67:6A:CF:9D:87:4D:9C:3E:0E:F0:F8:93:01"]
+      }
+    }]
