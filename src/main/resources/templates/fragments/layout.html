@@ -3,16 +3,16 @@
 <head th:fragment="head(pageTitle, pageDesc)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="apple-touch-icon" href="/images/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
     <title th:text="${pageTitle} + ' | ' + #{brand.name}">Narmada Solar Homes</title>
     <meta name="description" th:content="${pageDesc}">
     <meta property="og:title" th:content="${pageTitle} + ' | ' + #{brand.name}">
     <meta property="og:description" th:content="${pageDesc}">
     <meta property="og:type" content="website">
     <link rel="canonical" th:href="${baseUrl + currentPath}">
-    <link rel="manifest" th:href="@{/manifest.json}">
-    <link rel="icon" type="image/png" sizes="192x192" th:href="@{/images/icon-192.png}">
-    <link rel="apple-touch-icon" th:href="@{/images/icon-192.png}">
-    <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" th:href="@{/css/solar-theme.css}">
     <script type="application/ld+json" th:utext="${localBusinessJsonLd}"></script>
 </head>
