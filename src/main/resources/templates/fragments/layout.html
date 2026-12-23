@@ -9,6 +9,10 @@
     <meta property="og:description" th:content="${pageDesc}">
     <meta property="og:type" content="website">
     <link rel="canonical" th:href="${baseUrl + currentPath}">
+    <link rel="manifest" th:href="@{/manifest.json}">
+    <link rel="icon" type="image/png" sizes="192x192" th:href="@{/images/icon-192.png}">
+    <link rel="apple-touch-icon" th:href="@{/images/icon-192.png}">
+    <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" th:href="@{/css/solar-theme.css}">
     <script type="application/ld+json" th:utext="${localBusinessJsonLd}"></script>
 </head>

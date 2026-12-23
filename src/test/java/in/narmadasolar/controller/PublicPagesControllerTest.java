@@ -37,4 +37,18 @@ class PublicPagesControllerTest {
                 .andExpect(content().string(containsString("नर्मदा सोलर होम्स")))
                 .andExpect(content().string(containsString("दिसंबर 2026")));
     }
+
+    @Test
+    void pwaManifestAndIconsAreServed() throws Exception {
+        mockMvc.perform(get("/manifest.json"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("/images/icon-192.png")))
+                .andExpect(content().string(containsString("/images/icon-512.png")));
+
+        mockMvc.perform(get("/images/icon-192.png"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/images/icon-512.png"))
+                .andExpect(status().isOk());
+    }
 }
