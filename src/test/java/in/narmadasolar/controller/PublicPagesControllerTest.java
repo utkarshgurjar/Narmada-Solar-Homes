@@ -53,6 +53,7 @@ class PublicPagesControllerTest {
 
         mockMvc.perform(get("/.well-known/assetlinks.json"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("com.onrender.narmada_solar_homes_4.twa")));
+                .andExpect(content().string(containsString("com.onrender.narmada_solar_homes_4.twa")))
+                .andExpect(content().string(containsString("B0:22:56:68:")));
     }
 }
